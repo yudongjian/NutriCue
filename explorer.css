@@ -1,0 +1,133 @@
+.nc-explorer {
+  --cx-ink: #163f35;
+  --cx-muted: #536a63;
+  --cx-line: #dbe4df;
+  --cx-paper: #fffefa;
+  color: var(--cx-ink);
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+}
+.nc-explorer *, .nc-explorer *::before, .nc-explorer *::after { box-sizing: border-box; }
+.nc-explorer button {
+  appearance: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.nc-explorer :focus-visible { outline: 2px solid #c35835; outline-offset: 2px; }
+.nc-explorer .cx-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--cx-line);
+}
+.nc-explorer .cx-tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--cx-muted);
+  padding: .75rem .1rem;
+  font-size: .86rem;
+}
+.nc-explorer .cx-tabs button[aria-selected=true] {
+  color: var(--cx-ink);
+  border-bottom-color: var(--cx-ink);
+  font-weight: 700;
+}
+.nc-explorer .cx-tabs button:hover, .nc-explorer .cx-choices button:hover {
+  background-color: #e7eee8;
+}
+.nc-explorer .cx-overview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem 0 1.1rem;
+}
+.nc-explorer .cx-kicker { font-size: .75rem; line-height: 1.45; font-weight: 600; color: var(--cx-muted); }
+.nc-explorer .cx-reading { display: flex; align-items: baseline; gap: .4rem; margin-top: .27rem; }
+.nc-explorer .cx-reading strong {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(2.45rem, 3.2vw, 3.55rem);
+  font-weight: 550;
+  letter-spacing: -.065em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.nc-explorer .cx-reading span { font: 500 1rem/1.1 'Inter', Arial, sans-serif; color: var(--cx-muted); }
+.nc-explorer .cx-review { text-align: right; }
+.nc-explorer .cx-choices {
+  display: inline-flex;
+  padding: 2px;
+  margin-top: .4rem;
+  border-radius: 7px;
+  border: 1px solid #cbdbd2;
+  background: #eff4ef;
+}
+.nc-explorer .cx-choices button {
+  padding: .34rem .6rem;
+  border-radius: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--cx-muted);
+  font-size: .74rem;
+  font-weight: 550;
+}
+.nc-explorer .cx-choices button[aria-pressed=true] { background: var(--cx-ink); color: #fff; }
+.nc-explorer .cx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .86rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--cx-ink);
+}
+.nc-explorer .cx-table th, .nc-explorer .cx-table td {
+  border: 0;
+  border-bottom: 1px solid var(--cx-line);
+  padding: .72rem .2rem;
+  vertical-align: middle;
+  text-align: right;
+}
+.nc-explorer .cx-table tr > :first-child { padding-left: 0; text-align: left; }
+.nc-explorer .cx-table tr > :last-child { padding-right: 0; }
+.nc-explorer .cx-table thead th {
+  font-size: .7rem;
+  font-weight: 600;
+  color: var(--cx-muted);
+  padding-top: .3rem;
+  padding-bottom: .5rem;
+}
+.nc-explorer .cx-table tbody th { font-weight: 500; }
+.nc-explorer .cx-table td { white-space: nowrap; }
+.nc-explorer .cx-weight { display: flex; align-items: center; justify-content: flex-end; gap: .56rem; }
+.nc-explorer .cx-track {
+  display: inline-block;
+  width: clamp(18px, 5.5vw, 85px);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #e3ebe5;
+}
+.nc-explorer .cx-track i { display: block; border-radius: inherit; height: 100%; background: #869e90; }
+.nc-explorer .cx-pct { min-width: 4.1ch; text-align: right; }
+.nc-explorer .cx-leading .cx-pct { font-weight: 700; }
+.nc-explorer .cx-leading .cx-track i { background: #bd5433; }
+.nc-explorer .cx-note { margin: 1rem 0 0; line-height: 1.75; font-size: .78rem; color: var(--cx-muted); }
+.nc-explorer .cx-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .nc-explorer .cx-table { font-size: .79rem; }
+  .nc-explorer .cx-track { width: 18px; }
+  .nc-explorer .cx-weight { gap: .25rem; }
+  .nc-explorer .cx-overview { gap: .75rem; }
+}
