@@ -18,14 +18,19 @@
   <link rel="stylesheet" href="showcase.css">
   <link rel="stylesheet" href="scholarly.css">
   <link rel="stylesheet" href="paper-table.css">
+  <link rel="stylesheet" href="model-tables.css">
+  <link rel="stylesheet" href="health-figures.css">
   <script src="examples/nutrition5k.js" defer></script>
   <script src="examples/omni8k.js" defer></script>
   <script src="examples/acetada.js" defer></script>
   <script src="main.js" defer></script>
   <script src="gallery.js" defer></script>
   <script src="explorer.js" defer></script>
+  <script src="health-figures.js" defer></script>
   <script src="results.js" defer></script>
   <script src="paper-table.js" defer></script>
+  <script src="model-tables.js" defer></script>
+  <script src="publication.js" defer></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -53,7 +58,7 @@
       <p class="paper-deck"><span data-en="NutriCue estimates meal mass, energy and macronutrient content from a single RGB image.">从单张 RGB 餐食图像估计整餐重量、能量和宏量营养素含量。</span></p>
       <p class="paper-authors" lang="en">Dongjian Yu · Yan Wang</p>
       <p class="paper-affiliation"><span data-en="College of Computer Science, Sichuan University">四川大学计算机学院</span></p>
-      <div class="paper-resources"><a href="#framework"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="7" height="5" rx="1"/><rect x="14" y="9" width="8" height="6" rx="1"/><rect x="2" y="16" width="7" height="5" rx="1"/><path d="M9 6.5h2v12H9m2-6.5h3"/></g></svg><span data-en="Framework">方法框架</span></a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.6"/><path d="M3 9h18M3 14h18M9 9v11"/></g></svg><span data-en="Main results">主要结果</span></a></div>
+      <div class="paper-resources"><a href="#framework"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="7" height="5" rx="1"/><rect x="14" y="9" width="8" height="6" rx="1"/><rect x="2" y="16" width="7" height="5" rx="1"/><path d="M9 6.5h2v12H9m2-6.5h3"/></g></svg><span data-en="Framework">方法框架</span></a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.6"/><path d="M3 9h18M3 14h18M9 9v11"/></g></svg><span data-en="Main results">主要结果</span></a><a href="#downstream"><span data-en="Health tasks">下游健康任务</span></a><a href="#citation"><span data-en="Cite">引用</span></a><a href="#contact"><span data-en="Contact">联系作者</span></a></div>
     </div>
   </section>
   <div class="figure-teaser">
@@ -102,18 +107,24 @@
     <div class="wrap">
       <div class="section-heading"><h2 id="results-title"><span data-en="Main results">主要实验结果</span></h2></div>
       <div id="paper-table"></div>
-      <div id="evaluation-details">
-        <h3 class="evaluation-title"><span data-en="Backbone and downstream evaluations">骨干模型与下游任务评估</span></h3>
-        <div id="results-view"><noscript>在 Qwen3.5-27B 上，四项营养指标平均 pMAE 在 Nutrition5k 上从 41.84% 降至 36.33%，在 OmniFood8K 上从 60.17% 降至 47.11%。</noscript></div>
-      </div>
     </div>
   </section>
   <section id="meals" class="dataset-gallery" aria-labelledby="meals-title">
     <div class="wrap">
-      <div class="section-heading"><div><h2 id="meals-title"><span data-en="Meals from three test sets">真实测试餐例</span></h2></div></div>
-      <p class="section-intro gallery-intro"><span data-en="We selected three meals from each test set in which NutriCue reduced the absolute error for all five targets compared with direct prompting on the same backbone. Select a meal to compare its predictions with the reference values.">每个测试集各选三份餐食。在这九个案例中，与同一骨干模型的直接预测相比，NutriCue 对重量、能量、蛋白质、脂肪和碳水化合物的估计均更接近参考值。</span> <a class="gallery-results-link" data-meal-results href="#evaluation-details"><span data-en="View test-set averages">查看测试集平均结果</span></a></p>
+      <div class="section-heading"><div><h2 id="meals-title"><span data-en="Prediction examples">预测示例</span></h2></div></div>
+      <p class="section-intro gallery-intro"><span data-en="We selected three meals from each test set in which NutriCue reduced the absolute error for all five targets compared with direct prompting on the same backbone. Select a meal to compare its predictions with the reference values.">每个测试集各选三份餐食。在这九个案例中，与同一骨干模型的直接预测相比，NutriCue 对重量、能量、蛋白质、脂肪和碳水化合物的估计均更接近参考值。</span> <a class="gallery-results-link" data-meal-results href="#aggregate-results"><span data-en="View test-set averages">查看测试集平均结果</span></a></p>
       <div id="meal-gallery"></div>
       <noscript>请启用 JavaScript 查看三个数据集的原始照片和预测对照。 / Enable JavaScript to compare the original photos and predictions.</noscript>
+    </div>
+  </section>
+  <section class="results-section" id="model-comparisons" aria-labelledby="model-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="model-title"><span data-en="Results across model families">不同模型系列的表现</span></h2></div>
+      <div id="model-tables"></div>
+      <details class="score-details" id="aggregate-results">
+        <summary><span data-en="Four-target averages for energy and macronutrients">查看能量和三项宏量营养素的四项平均误差</span></summary>
+        <div id="nutrition-detail"></div>
+      </details>
     </div>
   </section>
   <section class="case-section wrap" id="case" aria-labelledby="case-title">
@@ -128,6 +139,38 @@
         <dl class="mass-readout"><div><dt><span data-en="Full image">整图估重</span></dt><dd>120 <small>g</small></dd></div><div><dt><span data-en="Full + crop">整图＋局部</span></dt><dd>180 <small>g</small></dd></div><div><dt><span data-en="Final mass">最终估重</span></dt><dd>120 <small>g</small></dd></div></dl>
       </div>
       <div id="explorer"><noscript>请启用 JavaScript 以切换营养指标。此餐的最终预测为能量 108.0 kcal、蛋白质 13.1 g、脂肪 7.9 g、碳水化合物 9.2 g。</noscript></div>
+    </div>
+  </section>
+  <section class="results-section" id="downstream" aria-labelledby="downstream-title">
+    <div class="wrap">
+      <div class="section-heading"><h2 id="downstream-title"><span data-en="Downstream health tasks">下游健康任务</span></h2></div>
+      <div id="health-figures"></div>
+      <details class="score-details" id="evaluation-details">
+        <summary><span data-en="View scores and evaluation settings">查看具体数值与评估设置</span></summary>
+        <div id="results-view"></div>
+      </details>
+    </div>
+  </section>
+  <section class="results-section" id="citation" aria-labelledby="citation-title">
+    <div class="wrap publication-grid">
+      <div>
+        <div class="section-heading"><h2 id="citation-title"><span data-en="Cite this work">引用本工作</span></h2></div>
+        <div class="citation-box">
+          <div class="citation-tools"><strong>BibTeX</strong><div><button type="button" id="copy-citation"><span data-en="Copy">复制</span></button><a href="nutricue.bib" download><span data-en="Download .bib">下载 .bib</span></a></div></div>
+          <pre><code id="bibtex-entry">@misc{yu2026nutricue,
+  author = {Yu, Dongjian and Wang, Yan},
+  title  = {{NutriCue}: Training-Free Agents for Nutrient Estimation to Support Dietary Health},
+  year   = {2026},
+  url    = {https://yudongjian.github.io/NutriCue/}
+}</code></pre>
+        </div>
+        <span class="citation-status" role="status" aria-live="polite" id="copy-status"></span>
+      </div>
+      <div id="contact">
+        <div class="section-heading"><h2 id="contact-title"><span data-en="Contact">联系作者</span></h2></div>
+        <p><span data-en="For questions about the method, results or prediction examples, email Dongjian Yu.">如对方法、实验结果或预测示例有疑问，欢迎来信联系 Dongjian Yu。</span></p>
+        <a class="author-contact-link" href="mailto:yudongjian4@163.com">yudongjian4@163.com</a>
+      </div>
     </div>
   </section>
   </div>

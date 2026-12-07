@@ -55,7 +55,9 @@
     const rows = experiment.rows.map(([group, detail, direct, ours]) =>
       `<tr><th scope="row">${localize(group)}${detail ? `<span class="cue-subgroup">${localize(detail)}</span>` : ''}</th>${score(direct, experiment, false)}${score(ours, experiment, true)}</tr>`
     ).join('');
-    return `<div class="cue-result-panel" role="tabpanel" tabindex="0" id="cue-panel-${experiment.id}" aria-labelledby="cue-tab-${experiment.id}"${i === activeIndex ? '' : ' hidden'}>
+    const attributes = i === undefined ? 'id="cue-panel-meal"' :
+      `role="tabpanel" tabindex="0" id="cue-panel-${experiment.id}" aria-labelledby="cue-tab-${experiment.id}"${i === activeIndex ? '' : ' hidden'}`;
+    return `<div class="cue-result-panel" ${attributes}>
       <div class="cue-result-copy"><h3>${localize(experiment.title)}</h3><p>${localize(experiment.note)}</p></div>
       <table class="cue-result-table" aria-label="${localize(experiment.title)}"><caption>${localize(experiment.direction)}</caption><thead><tr><th scope="col">${localize(experiment.group)}</th><th scope="col">${localize(experiment.baseline)}</th><th scope="col">NutriCue</th></tr></thead><tbody>${rows}</tbody></table>
     </div>`;
@@ -65,11 +67,14 @@
   let panels;
   function render() {
     const focused = root.contains(document.activeElement) ? document.activeElement.id : '';
-    const tabs = experiments.map(({id, label}, i) =>
+    const healthTasks = experiments.filter(experiment => experiment.id !== 'meal');
+    const tabs = healthTasks.map(({id, label}, i) =>
       `<button type="button" role="tab" id="cue-tab-${id}" aria-controls="cue-panel-${id}" aria-selected="${i === activeIndex}" tabindex="${i === activeIndex ? 0 : -1}">${localize(label)}</button>`
     ).join('');
     const groupLabel = english() ? 'Choose an evaluation task' : '选择评估任务';
-    root.innerHTML = `<div class="cue-result-tabs" role="tablist" aria-label="${groupLabel}">${tabs}</div>${experiments.map(panel).join('')}`;
+    root.innerHTML = `<div class="cue-result-tabs" role="tablist" aria-label="${groupLabel}">${tabs}</div>${healthTasks.map(panel).join('')}`;
+    document.getElementById('nutrition-detail').innerHTML = panel(experiments[0]);
+    window.renderHealthFigures(english() ? 'en' : 'zh', experiments);
     buttons = Array.from(root.querySelectorAll('[role="tab"]'));
     panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
     if (focused) document.getElementById(focused)?.focus({preventScroll: true});
@@ -96,7 +101,9 @@
     event.preventDefault();
     activate(indices[event.key], true);
   });
-  document.querySelector('[data-meal-results]')?.addEventListener('click', () => activate(0));
+  document.querySelector('[data-meal-results]')?.addEventListener('click', () => {
+    document.getElementById('aggregate-results').open = true;
+  });
   window.addEventListener('nutricue:language', render);
   render();
 })();

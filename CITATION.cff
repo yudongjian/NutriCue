@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please use the following citation when referring to NutriCue."
+title: "NutriCue: Training-Free Agents for Nutrient Estimation to Support Dietary Health"
+authors:
+  - family-names: Yu
+    given-names: Dongjian
+  - family-names: Wang
+    given-names: Yan
+url: "https://yudongjian.github.io/NutriCue/"
+preferred-citation:
+  type: generic
+  title: "NutriCue: Training-Free Agents for Nutrient Estimation to Support Dietary Health"
+  authors:
+    - family-names: Yu
+      given-names: Dongjian
+    - family-names: Wang
+      given-names: Yan
+  year: 2026
+  url: "https://yudongjian.github.io/NutriCue/"

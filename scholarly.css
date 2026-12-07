@@ -88,11 +88,26 @@ html:lang(en) .abstract-body p { line-height: 1.65; }
 .method-steps .mechanism { width: 78px; height: 36px; margin-bottom: .65rem; }
 .method-steps h3 { font-size: 1.14rem; }
 .module-name, .gallery-photo figcaption small, .paper-table-caption b { font-family: var(--research-mono); }
-#evaluation-details { padding-top: 2rem; margin-top: 1.6rem; border-top: 1px solid var(--line); }
+.score-details { margin-top: 1.5rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+.score-details summary { width: fit-content; color: #2c4938; cursor: pointer; font-size: .94rem; font-weight: 575; }
+.score-details[open] summary { margin-bottom: .9rem; }
+.publication-grid { display: grid; grid-template-columns: minmax(0,1.85fr) minmax(13rem,1fr); align-items: start; gap: clamp(1.75rem,4.6vw,5rem); }
+.citation-box { border: 1px solid #cad4cc; background: #f6f8f5; }
+.citation-tools { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .66rem .9rem; border-bottom: 1px solid #d9e0d9; }
+.citation-tools strong { font: 400 .86rem/1.35 var(--research-mono); }
+.citation-tools > div { display: flex; align-items: center; gap: 1.1rem; }
+.citation-tools a, .citation-tools button, .author-contact-link { font: 550 .9rem/1.5 var(--research-sans); color: #264d39; text-underline-offset: .19em; text-decoration: underline; }
+.citation-tools button { border: 0; padding: 0; background: none; cursor: pointer; }
+.citation-box pre { margin: 0; padding: .95rem; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.citation-box code { font: 400 .83rem/1.6 var(--research-mono); }
+.citation-status { display: block; color: #25533c; font-size: .86rem; margin-top: .3rem; }
+#contact p { max-width: 39ch; font-size: 1rem; line-height: 1.65; color: var(--body); margin-bottom: .75rem; }
+.author-contact-link { display: inline-block; overflow-wrap: anywhere; }
 .evaluation-title { margin-bottom: 1.25rem; font-size: clamp(1.3rem,1.75vw,1.7rem); }
 .research-page .case-section.wrap, .research-page .foot.wrap { margin: 0; padding-inline: var(--gutter); }
 .research-page .foot { padding-block: 1.05rem; background: #f5f7f3; border: 1px solid #adb6ad; border-top: 0; }
 @media(max-width:700px) {
+  .publication-grid { grid-template-columns: 1fr; }
   .research-page { width: calc(100% - 1.25rem); }
   .hero::before { display: none; }
   .paper-figure figcaption { flex-wrap: wrap; gap: .4rem; }

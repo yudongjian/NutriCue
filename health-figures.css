@@ -1,0 +1,102 @@
+#health-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
+  margin-block: 1.25rem;
+}
+.health-figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(.9rem, 1.7vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-top: 2px solid #35584b;
+  background: white;
+}
+.health-source {
+  display: block;
+  margin-bottom: .35rem;
+  color: #3e584e;
+  font: 400 .82rem/1.4 var(--research-mono);
+}
+.health-figure h3 {
+  margin: 0;
+  color: var(--ink);
+  font: 710 clamp(1.1rem, 1.6vw, 1.42rem)/1.25 var(--research-sans);
+}
+.health-figure .health-measure {
+  margin: 1.1rem 0 .75rem;
+  color: #36463e;
+  font-size: .88rem;
+  line-height: 1.45;
+}
+.health-graph {
+  --tick-space: 2rem;
+  padding-left: var(--tick-space);
+  color: #33423b;
+  font-variant-numeric: tabular-nums;
+}
+.health-plot-area {
+  position: relative;
+  height: clamp(7.3rem, 12vw, 9.5rem);
+  margin-block: .4rem .45rem;
+}
+.health-tick {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: #e4e9e5;
+}
+.health-tick:first-child { background: #7e8c83; }
+.health-tick span {
+  position: absolute;
+  right: calc(100% + .35rem);
+  transform: translateY(-50%);
+  color: #53615a;
+  font-size: .76rem;
+  line-height: 1;
+}
+.health-bars, .health-x-labels {
+  display: grid;
+  grid-template-columns: repeat(var(--health-cols), minmax(0, 1fr));
+}
+.health-bars { position: absolute; inset: 0; }
+.health-bar-slot { display: flex; align-items: flex-end; justify-content: center; }
+.health-bar {
+  position: relative;
+  width: min(42%, 3.25rem);
+  min-width: .7rem;
+  background: #367261;
+  border-top: 2px solid #244f43;
+}
+.health-bar b {
+  position: absolute;
+  bottom: calc(100% + .2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #193f32;
+  font-size: .85rem;
+  line-height: 1.2;
+  font-weight: 660;
+}
+.health-x-label { text-align: center; font-size: .86rem; line-height: 1.3; font-weight: 600; }
+.health-x-label small { display: block; margin-top: .15rem; color: #53615a; font-size: .76rem; font-weight: 400; }
+.health-figure .health-x-axis { margin: .55rem 0 0; text-align: center; color: #53615a; font-size: .78rem; }
+.health-figure .health-note {
+  margin: auto 0 0;
+  padding-top: 1.05rem;
+  color: #435248;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+.health-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media(max-width: 800px) {
+  #health-figures { grid-template-columns: 1fr; }
+}
+@media(max-width: 400px) {
+  .health-graph { --tick-space: 1.4rem; }
+  .health-x-label { font-size: .76rem; }
+  .health-bar b { font-size: .76rem; }
+}
