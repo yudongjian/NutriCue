@@ -57,6 +57,8 @@ body {
 @media(min-width:1100px) { .title-line { display: block; } }
 .paper-deck { margin: .95rem 0 0; max-width: 77ch; font-size: clamp(1.06rem,1.37vw,1.35rem); font-weight: 430; line-height: 1.45; color: #505951; }
 .paper-authors { margin: 1.45rem 0 .26rem; font: 715 clamp(1.02rem,1.28vw,1.2rem)/1.38 var(--research-sans); color: #131a16; }
+.paper-authors a { color: inherit; text-decoration: underline; text-decoration-color: #93a699; text-decoration-thickness: 1px; text-underline-offset: .19em; }
+.paper-authors a:hover, .paper-authors a:focus-visible { color: #275039; text-decoration-color: currentColor; }
 .paper-affiliation { font-size: .94rem; line-height: 1.5; color: #414d44; }
 .paper-resources { display: flex; flex-wrap: wrap; align-items: center; gap: 1.3rem; margin-top: 1rem; }
 .paper-resources a, .paper-figure figcaption a { display: inline-flex; align-items: center; gap: .36rem; color: #2c4938; font: 550 .9rem/1.5 var(--research-sans); text-decoration: underline; text-underline-offset: .2em; }
@@ -103,6 +105,7 @@ html:lang(zh) .abstract-body p { line-height: 1.72; }
 .citation-status { display: block; color: #25533c; font-size: .86rem; margin-top: .3rem; }
 #contact p { max-width: 39ch; font-size: 1rem; line-height: 1.65; color: var(--body); margin-bottom: .75rem; }
 .author-contact-link { display: inline-block; overflow-wrap: anywhere; }
+.contact-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
 .evaluation-title { margin-bottom: 1.25rem; font-size: clamp(1.3rem,1.75vw,1.7rem); }
 .research-page .case-section.wrap, .research-page .foot.wrap { margin: 0; padding-inline: var(--gutter); }
 .research-page .foot { padding-block: 1.05rem; background: #f5f7f3; border: 1px solid #adb6ad; border-top: 0; }
@@ -117,7 +120,7 @@ html:lang(zh) .abstract-body p { line-height: 1.72; }
 @media(max-width:520px) {
   :root { --gutter: clamp(.88rem,4vw,1.2rem); }
   .nav-row { height: auto; gap: 0; }
-  .nav-row nav { gap: 1.35rem; }
+  .nav-row nav { flex-wrap: wrap; gap: 0 clamp(.5rem, 3vw, 1.35rem); }
   .paper-masthead #hero-title { font-size: clamp(1.83rem,7.3vw,2.25rem); line-height: 1.08; letter-spacing: -.03em; }
   .research-page .hero { padding-block: 1.5rem; }
   .paper-deck { margin-top: .68rem; font-size: 1rem; }
