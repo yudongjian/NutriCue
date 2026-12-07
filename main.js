@@ -1,17 +1,17 @@
 (() => {
   const requested = new URL(location.href).searchParams.get("lang");
-  let saved;
-  try { saved = localStorage.getItem("nutricue-language"); } catch {}
-  const defaultLanguage = requested === "en" || requested === "zh" ? requested : (saved === "en" ? "en" : "zh");
+  const defaultLanguage = requested === "zh" ? "zh" : "en";
   const buttons = [...document.querySelectorAll("[data-language]")];
   const meta = document.querySelector('meta[name="description"]');
-  const description = meta.content;
-  const originals = [...document.querySelectorAll("[data-en], [data-en-alt], [data-en-aria]")].map(element => ({
-    element,
-    property: element.hasAttribute("data-en") ? "textContent" : element.hasAttribute("data-en-alt") ? "alt" : "aria-label",
-    english: element.dataset.en ?? element.dataset.enAlt ?? element.dataset.enAria,
-    chinese: element.hasAttribute("data-en") ? element.textContent : element.getAttribute(element.hasAttribute("data-en-alt") ? "alt" : "aria-label")
-  }));
+  const englishDescription = meta.content;
+  const originals = [...document.querySelectorAll("[data-zh], [data-zh-alt], [data-zh-aria]")].map(element => {
+    const property = element.hasAttribute("data-zh") ? "textContent" : element.hasAttribute("data-zh-alt") ? "alt" : "aria-label";
+    return {
+      element, property,
+      english: property === "textContent" ? element.textContent : element.getAttribute(property),
+      chinese: element.dataset.zh ?? element.dataset.zhAlt ?? element.dataset.zhAria
+    };
+  });
   const photo = document.getElementById("case-photo");
   const photoButtons = [...document.querySelectorAll("[data-image-view]")];
   const photos = {
@@ -25,9 +25,9 @@
     photo.alt = document.documentElement.lang === "en" ? en : zh;
     photoButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.imageView === view)));
   }
-  function setLanguage(lang, remember) {
+  function setLanguage(lang, updateUrl) {
     document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
-    meta.content = lang === "en" ? "Explore how NutriCue estimates food mass and nutrients from a single meal image, with photographed meals from Nutrition5k, OmniFood8K and ACETADA." : description;
+    meta.content = lang === "en" ? englishDescription : meta.dataset.zhContent;
     for (const {element, property, english, chinese} of originals) {
       const value = lang === "en" ? english : chinese;
       if (property === "textContent") element.textContent = value;
@@ -41,8 +41,7 @@
     document.getElementById("framework-image").src = "assets/framework-" + lang + ".webp";
     document.querySelector("[data-trace-figure]").href = lang === "en" ? "assets/framework.pdf" : "assets/framework-zh.pdf";
     setPhoto();
-    if (remember) {
-      try { localStorage.setItem("nutricue-language", lang); } catch {}
+    if (updateUrl) {
       const url = new URL(location.href);
       url.searchParams.set("lang", lang);
       try { history.replaceState(null, "", url); } catch {}

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171c1a">
-  <meta name="description" content="NutriCue 研究展示。通过真实餐例，探索冻结的多模态模型如何结合餐食图像、历史误差与食物成分记录，估计整餐的重量与营养。">
+  <meta name="description" content="Explore how NutriCue estimates food mass and nutrients from a single meal image, with photographed meals from Nutrition5k, OmniFood8K and ACETADA." data-zh-content="NutriCue 研究展示。通过真实餐例，探索冻结的多模态模型如何结合餐食图像、历史误差与食物成分记录，估计整餐的重量与营养。">
   <title>NutriCue: Training-Free Agents for Nutrient Estimation to Support Dietary Health</title>
   <meta name="citation_title" content="NutriCue: Training-Free Agents for Nutrient Estimation to Support Dietary Health">
   <meta name="citation_author" content="Dongjian Yu">
@@ -23,7 +23,7 @@
   <script src="examples/nutrition5k.js" defer></script>
   <script src="examples/omni8k.js" defer></script>
   <script src="examples/acetada.js" defer></script>
-  <script src="main.js" defer></script>
+  <script src="main.js?v=en-default" defer></script>
   <script src="gallery.js" defer></script>
   <script src="explorer.js" defer></script>
   <script src="health-figures.js" defer></script>
@@ -39,14 +39,14 @@
   <symbol id="external" viewBox="0 0 24 24"><path d="M7 17 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
-<a class="skip" href="#main"><span data-en="Skip to content">跳至正文</span></a>
+<a class="skip" href="#main"><span data-zh="跳至正文">Skip to content</span></a>
 <div class="research-page">
 <header class="site-head">
   <div class="wrap nav-row">
-    <a href="#home" class="wordmark" aria-label="NutriCue 首页" data-en-aria="NutriCue home"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>NutriCue</a>
-    <nav aria-label="页面导航" data-en-aria="Page navigation"><a href="#abstract"><span data-en="Abstract">摘要</span></a><a href="#method"><span data-en="Method">方法</span></a><a href="#results"><span data-en="Results">结果</span></a><a href="#meals"><span data-en="Examples">餐例</span></a></nav>
-    <div class="language-switch" role="group" aria-label="页面语言" data-en-aria="Page language">
-      <button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-language="en" lang="en" aria-pressed="false">English</button>
+    <a href="#home" class="wordmark" aria-label="NutriCue home" data-zh-aria="NutriCue 首页"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>NutriCue</a>
+    <nav aria-label="Page navigation" data-zh-aria="页面导航"><a href="#abstract"><span data-zh="摘要">Abstract</span></a><a href="#method"><span data-zh="方法">Method</span></a><a href="#results"><span data-zh="结果">Results</span></a><a href="#meals"><span data-zh="餐例">Examples</span></a></nav>
+    <div class="language-switch" role="group" aria-label="Page language" data-zh-aria="页面语言">
+      <button type="button" data-language="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
     </div>
 
   </div>
@@ -55,98 +55,98 @@
   <section class="hero wrap" id="home" aria-labelledby="hero-title">
     <div class="paper-masthead">
       <h1 id="hero-title" lang="en"><span class="title-line">NutriCue: Training-Free Agents for</span> <span class="title-line">Nutrient Estimation to Support Dietary Health</span></h1>
-      <p class="paper-deck"><span data-en="NutriCue estimates meal mass, energy and macronutrient content from a single RGB image.">从单张 RGB 餐食图像估计整餐重量、能量和宏量营养素含量。</span></p>
+      <p class="paper-deck"><span data-zh="从单张 RGB 餐食图像估计整餐重量、能量和宏量营养素含量。">NutriCue estimates meal mass, energy and macronutrient content from a single RGB image.</span></p>
       <p class="paper-authors" lang="en"><a href="https://yudongjian.github.io/Dongjian-Yu/" target="_blank" rel="noopener">Dongjian Yu</a> · <a href="https://cs.scu.edu.cn/info/1291/18950.htm" target="_blank" rel="noopener">Yan Wang</a></p>
-      <p class="paper-affiliation"><span data-en="College of Computer Science, Sichuan University">四川大学计算机学院</span></p>
-      <div class="paper-resources"><a href="#framework"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="7" height="5" rx="1"/><rect x="14" y="9" width="8" height="6" rx="1"/><rect x="2" y="16" width="7" height="5" rx="1"/><path d="M9 6.5h2v12H9m2-6.5h3"/></g></svg><span data-en="Framework">方法框架</span></a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.6"/><path d="M3 9h18M3 14h18M9 9v11"/></g></svg><span data-en="Main results">主要结果</span></a><a href="#downstream"><span data-en="Health tasks">下游健康任务</span></a><a href="#citation"><span data-en="Cite">引用</span></a><a href="#contact"><span data-en="Contact">联系作者</span></a></div>
+      <p class="paper-affiliation"><span data-zh="四川大学计算机学院">College of Computer Science, Sichuan University</span></p>
+      <div class="paper-resources"><a href="#framework"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="7" height="5" rx="1"/><rect x="14" y="9" width="8" height="6" rx="1"/><rect x="2" y="16" width="7" height="5" rx="1"/><path d="M9 6.5h2v12H9m2-6.5h3"/></g></svg><span data-zh="方法框架">Framework</span></a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.6"/><path d="M3 9h18M3 14h18M9 9v11"/></g></svg><span data-zh="主要结果">Main results</span></a><a href="#downstream"><span data-zh="下游健康任务">Health tasks</span></a><a href="#citation"><span data-zh="引用">Cite</span></a><a href="#contact"><span data-zh="联系作者">Contact</span></a></div>
     </div>
   </section>
   <div class="figure-teaser">
     <figure class="paper-figure" id="framework">
-        <a class="framework-image-link" href="assets/paper-framework-zh.pdf" data-framework target="_blank" rel="noopener">
-          <img id="framework-image" src="assets/framework-zh.webp" alt="NutriCue 方法框架，包含双上下文重量估计、历史引导的强化学习融合与增益引导的复核。" data-en-alt="NutriCue framework showing dual-context mass estimation, history-guided reinforcement learning fusion, and gain-guided review." loading="lazy">
+        <a class="framework-image-link" href="assets/paper-framework-en.pdf" data-framework target="_blank" rel="noopener">
+          <img id="framework-image" src="assets/framework-en.webp" alt="NutriCue framework showing dual-context mass estimation, history-guided reinforcement learning fusion, and gain-guided review." data-zh-alt="NutriCue 方法框架，包含双上下文重量估计、历史引导的强化学习融合与增益引导的复核。" loading="lazy">
         </a>
-        <figcaption><p><strong data-en="Figure 2. Overview of NutriCue.">图 2　NutriCue 总体框架。</strong> <span data-en="Starting from one RGB image, DCME estimates meal mass from two visual contexts. HG-RL weights competing estimates for each target, and GGR reviews the ingredient match with the largest expected gain. The values in the figure illustrate the calculation.">给定一张餐食 RGB 图像，DCME 从整图与局部视图估重。HG-RL 为各预测目标分别分配策略权重，GGR 优先复核预期收益最大的食材匹配。图中数值用于说明计算过程。</span></p><a class="inline-link" data-framework href="assets/paper-framework-zh.pdf" target="_blank" rel="noopener"><span data-en="View full-size PDF">查看高清 PDF</span><svg aria-hidden="true"><use href="#external"/></svg></a></figcaption>
+        <figcaption><p><strong data-zh="图 2　NutriCue 总体框架。">Figure 2. Overview of NutriCue.</strong> <span data-zh="给定一张餐食 RGB 图像，DCME 从整图与局部视图估重。HG-RL 为各预测目标分别分配策略权重，GGR 优先复核预期收益最大的食材匹配。图中数值用于说明计算过程。">Starting from one RGB image, DCME estimates meal mass from two visual contexts. HG-RL weights competing estimates for each target, and GGR reviews the ingredient match with the largest expected gain. The values in the figure illustrate the calculation.</span></p><a class="inline-link" data-framework href="assets/paper-framework-en.pdf" target="_blank" rel="noopener"><span data-zh="查看高清 PDF">View full-size PDF</span><svg aria-hidden="true"><use href="#external"/></svg></a></figcaption>
       </figure>
   </div>
   <div class="paper-body">
   <section id="abstract" class="paper-abstract" aria-labelledby="abstract-title">
     <div class="wrap abstract-layout">
-      <h2 id="abstract-title"><span data-en="Abstract">摘要</span></h2>
+      <h2 id="abstract-title"><span data-zh="摘要">Abstract</span></h2>
       <div class="abstract-body">
-        <p data-en="Assessing the nutritional content of everyday food provides a foundation for dietary monitoring and personalized health management. Multimodal large language models have recently shown promise in image-based dietary assessment, but accurately estimating the energy and macronutrient content of a meal remains challenging. To address this challenge, we introduce NutriCue, a training-free framework for food nutrition assessment that draws on cues from meal images and food composition data.">日常餐食的营养评估为膳食监测和个性化健康管理提供了重要依据。近年来，多模态大语言模型在基于图像的膳食评估中展现出潜力，但准确估计整餐的能量和宏量营养素含量仍是一项挑战。为此，我们提出 NutriCue，一种无需训练的餐食营养评估框架，利用餐食图像与食物成分数据提供的线索进行估计。</p>
-        <p data-en="First, we introduce Dual-Context Mass Estimation (DCME), which estimates food mass using the full image and a food region cropped by the model. We then introduce History-Guided Reinforcement Learning Fusion (HG-RL), which uses past errors on similar meals to weight candidate estimates separately for meal mass and each nutrient. Finally, we introduce Gain-Guided Review (GGR) to prioritize the ingredient match whose review is expected to reduce meal-level nutrient error the most.">首先，我们提出双上下文重量估计（DCME），利用整图和模型自行裁剪的食物区域估计食物重量。随后，我们设计历史引导的强化学习融合（HG-RL），根据不同策略在相似餐食上的历史误差，分别为整餐重量和每项营养指标的候选估计加权。最后，我们引入增益引导的复核（GGR），优先核查预计最能降低整餐营养估计误差的食材匹配结果。</p>
-        <p data-en="NutriCue outperforms prior state-of-the-art methods on multiple nutrient estimation benchmarks and improves accuracy across a range of open- and closed-weight models. It also supports weight management and healthy eating through more accurate body weight forecasts and personalized meal recommendations.">NutriCue 在多个营养估计基准上超过了此前表现最佳的方法，并提高了多种开放权重和闭源模型的预测精度。它还提高了体重变化预测和个性化餐食推荐的准确性，为体重管理和健康饮食提供支持。</p>
+        <p data-zh="日常餐食的营养评估为膳食监测和个性化健康管理提供了重要依据。近年来，多模态大语言模型在基于图像的膳食评估中展现出潜力，但准确估计整餐的能量和宏量营养素含量仍是一项挑战。为此，我们提出 NutriCue，一种无需训练的餐食营养评估框架，利用餐食图像与食物成分数据提供的线索进行估计。">Assessing the nutritional content of everyday food provides a foundation for dietary monitoring and personalized health management. Multimodal large language models have recently shown promise in image-based dietary assessment, but accurately estimating the energy and macronutrient content of a meal remains challenging. To address this challenge, we introduce NutriCue, a training-free framework for food nutrition assessment that draws on cues from meal images and food composition data.</p>
+        <p data-zh="首先，我们提出双上下文重量估计（DCME），利用整图和模型自行裁剪的食物区域估计食物重量。随后，我们设计历史引导的强化学习融合（HG-RL），根据不同策略在相似餐食上的历史误差，分别为整餐重量和每项营养指标的候选估计加权。最后，我们引入增益引导的复核（GGR），优先核查预计最能降低整餐营养估计误差的食材匹配结果。">First, we introduce Dual-Context Mass Estimation (DCME), which estimates food mass using the full image and a food region cropped by the model. We then introduce History-Guided Reinforcement Learning Fusion (HG-RL), which uses past errors on similar meals to weight candidate estimates separately for meal mass and each nutrient. Finally, we introduce Gain-Guided Review (GGR) to prioritize the ingredient match whose review is expected to reduce meal-level nutrient error the most.</p>
+        <p data-zh="NutriCue 在多个营养估计基准上超过了此前表现最佳的方法，并提高了多种开放权重和闭源模型的预测精度。它还提高了体重变化预测和个性化餐食推荐的准确性，为体重管理和健康饮食提供支持。">NutriCue outperforms prior state-of-the-art methods on multiple nutrient estimation benchmarks and improves accuracy across a range of open- and closed-weight models. It also supports weight management and healthy eating through more accurate body weight forecasts and personalized meal recommendations.</p>
       </div>
     </div>
   </section>
   <section class="method-section" id="method" aria-labelledby="method-title">
     <div class="wrap">
-      <div class="section-heading"><h2 id="method-title"><span data-en="Method">方法</span></h2></div>
+      <div class="section-heading"><h2 id="method-title"><span data-zh="方法">Method</span></h2></div>
 
       <div class="method-steps">
         <article>
           <svg class="mechanism" viewBox="0 0 120 53" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="6" width="57" height="38" rx="5"/><ellipse cx="31" cy="26" rx="18" ry="10"/><path d="M25 20h-4v4m18-4h4v4m-22 5v4h4m18-4v4h-4" stroke="#b14c32"/><path d="M61 24h14m-5-4 5 4-5 4"/><rect x="81" y="11" width="30" height="28" rx="4"/><path d="m87 29 6-7 4 3 5-6 4 5" stroke="#b14c32"/></g></svg>
-          <p class="module-name">DCME</p><h3><span data-en="Estimate mass from two views">整图与局部估重</span></h3>
-          <p><span data-en="Dual-Context Mass Estimation uses the frozen model to locate and crop the food. The full image preserves the plate context, while the crop adds local detail. The model estimates mass once from the full image and again with the crop.">冻结的模型在原图中定位食物并裁剪局部区域。整图提供餐盘尺度与相对位置，局部视图补充食物细节，由此得到两个重量候选值。</span></p>
+          <p class="module-name">DCME</p><h3><span data-zh="整图与局部估重">Estimate mass from two views</span></h3>
+          <p><span data-zh="冻结的模型在原图中定位食物并裁剪局部区域。整图提供餐盘尺度与相对位置，局部视图补充食物细节，由此得到两个重量候选值。">Dual-Context Mass Estimation uses the frozen model to locate and crop the food. The full image preserves the plate context, while the crop adds local detail. The model estimates mass once from the full image and again with the crop.</span></p>
         </article>
         <article>
           <svg class="mechanism" viewBox="0 0 120 53" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h54M5 26h54M5 40h54"/><circle cx="43" cy="12" r="4.7" fill="#e6eee5"/><circle cx="19" cy="26" r="4.7" fill="#e6eee5"/><circle cx="34" cy="40" r="4.7" fill="#e6eee5"/><path d="M67 12c11 0 12 14 24 14M67 26h24M67 40c11 0 12-14 24-14"/><circle cx="99" cy="26" r="8" stroke="#b14c32"/><circle cx="99" cy="26" r="2" fill="#b14c32" stroke="none"/></g></svg>
-          <p class="module-name">HG-RL</p><h3><span data-en="Weight estimates using past errors">按历史误差分配权重</span></h3>
-          <p><span data-en="History-Guided Reinforcement Learning Fusion uses each strategy’s past errors on similar meals to set its weight at inference time. Weights are assigned separately for mass and each nutrient, so energy and fat can favor different strategies.">推理时，模型参考各策略在相似餐食上的误差。重量与每项营养指标独立加权，同一餐的能量和脂肪可以依赖不同的估计策略。</span></p>
+          <p class="module-name">HG-RL</p><h3><span data-zh="按历史误差分配权重">Weight estimates using past errors</span></h3>
+          <p><span data-zh="推理时，模型参考各策略在相似餐食上的误差。重量与每项营养指标独立加权，同一餐的能量和脂肪可以依赖不同的估计策略。">History-Guided Reinforcement Learning Fusion uses each strategy’s past errors on similar meals to set its weight at inference time. Weights are assigned separately for mass and each nutrient, so energy and fat can favor different strategies.</span></p>
         </article>
         <article>
           <svg class="mechanism" viewBox="0 0 120 53" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11V7h49m-43 8v-4h49"/><rect x="24" y="15" width="48" height="28" rx="3"/><path d="M31 23h20m-20 7h13m-13 7h18"/><circle cx="74" cy="24" r="12" fill="#eef1e5"/><path d="m82.5 33 11 11" stroke-width="3"/><path d="m69 24 3 3 6-7" stroke="#b14c32"/></g></svg>
-          <p class="module-name">GGR</p><h3><span data-en="Review the most consequential match">优先复核关键食材</span></h3>
-          <p><span data-en="In the retrieval branch, Gain-Guided Review uses gains from previous reviews to prioritize the ingredient match whose verification is expected to reduce meal-level error the most. The revised estimate contributes to the final prediction.">在食物成分检索分支中，模型依据历史复核收益，优先检查预计最能降低整餐误差的食材匹配，再将更新后的估计纳入最终结果。</span></p>
+          <p class="module-name">GGR</p><h3><span data-zh="优先复核关键食材">Review the most consequential match</span></h3>
+          <p><span data-zh="在食物成分检索分支中，模型依据历史复核收益，优先检查预计最能降低整餐误差的食材匹配，再将更新后的估计纳入最终结果。">In the retrieval branch, Gain-Guided Review uses gains from previous reviews to prioritize the ingredient match whose verification is expected to reduce meal-level error the most. The revised estimate contributes to the final prediction.</span></p>
         </article>
       </div>
     </div>
   </section>
   <section class="results-section" id="results" aria-labelledby="results-title">
     <div class="wrap">
-      <div class="section-heading"><h2 id="results-title"><span data-en="Main results">主要实验结果</span></h2></div>
+      <div class="section-heading"><h2 id="results-title"><span data-zh="主要实验结果">Main results</span></h2></div>
       <div id="paper-table"></div>
     </div>
   </section>
   <section id="meals" class="dataset-gallery" aria-labelledby="meals-title">
     <div class="wrap">
-      <div class="section-heading"><div><h2 id="meals-title"><span data-en="Prediction examples">预测示例</span></h2></div></div>
-      <p class="section-intro gallery-intro"><span data-en="We selected three meals from each test set in which NutriCue reduced the absolute error for all five targets compared with direct prompting on the same backbone. Select a meal to compare its predictions with the reference values.">每个测试集各选三份餐食。在这九个案例中，与同一骨干模型的直接预测相比，NutriCue 对重量、能量、蛋白质、脂肪和碳水化合物的估计均更接近参考值。</span> <a class="gallery-results-link" data-meal-results href="#aggregate-results"><span data-en="View test-set averages">查看测试集平均结果</span></a></p>
+      <div class="section-heading"><div><h2 id="meals-title"><span data-zh="预测示例">Prediction examples</span></h2></div></div>
+      <p class="section-intro gallery-intro"><span data-zh="每个测试集各选三份餐食。在这九个案例中，与同一骨干模型的直接预测相比，NutriCue 对重量、能量、蛋白质、脂肪和碳水化合物的估计均更接近参考值。">We selected three meals from each test set in which NutriCue reduced the absolute error for all five targets compared with direct prompting on the same backbone. Select a meal to compare its predictions with the reference values.</span> <a class="gallery-results-link" data-meal-results href="#aggregate-results"><span data-zh="查看测试集平均结果">View test-set averages</span></a></p>
       <div id="meal-gallery"></div>
-      <noscript>请启用 JavaScript 查看三个数据集的原始照片和预测对照。 / Enable JavaScript to compare the original photos and predictions.</noscript>
+      <noscript>Enable JavaScript to compare the original photos and predictions. / 请启用 JavaScript 查看三个数据集的原始照片和预测对照。</noscript>
     </div>
   </section>
   <section class="results-section" id="model-comparisons" aria-labelledby="model-title">
     <div class="wrap">
-      <div class="section-heading"><h2 id="model-title"><span data-en="Results across model families">不同模型系列的表现</span></h2></div>
+      <div class="section-heading"><h2 id="model-title"><span data-zh="不同模型系列的表现">Results across model families</span></h2></div>
       <div id="model-tables"></div>
       <details class="score-details" id="aggregate-results">
-        <summary><span data-en="Four-target averages for energy and macronutrients">查看能量和三项宏量营养素的四项平均误差</span></summary>
+        <summary><span data-zh="查看能量和三项宏量营养素的四项平均误差">Four-target averages for energy and macronutrients</span></summary>
         <div id="nutrition-detail"></div>
       </details>
     </div>
   </section>
   <section class="case-section wrap" id="case" aria-labelledby="case-title">
-    <div class="section-heading"><div><h2 id="case-title"><span data-en="Inside a single prediction">同一餐，不同的判断依据</span></h2></div><a href="assets/framework-zh.pdf" data-trace-figure class="inline-link" target="_blank" rel="noopener"><span data-en="Case diagram (PDF)">单餐推理图（PDF）</span><svg aria-hidden="true"><use href="#external"/></svg></a></div>
-    <p class="section-intro"><span data-en="Follow a recorded Nutrition5k prediction. Switch nutrients to see how the strategy weights change, then compare the estimates before and after a single ingredient match is reviewed.">这份 Nutrition5k 测试餐展示了一次真实推理记录。切换营养指标，观察策略权重如何变化，以及一次食材复核怎样影响最终估计。</span></p>
+    <div class="section-heading"><div><h2 id="case-title"><span data-zh="同一餐，不同的判断依据">Inside a single prediction</span></h2></div><a href="assets/framework.pdf" data-trace-figure class="inline-link" target="_blank" rel="noopener"><span data-zh="单餐推理图（PDF）">Case diagram (PDF)</span><svg aria-hidden="true"><use href="#external"/></svg></a></div>
+    <p class="section-intro"><span data-zh="这份 Nutrition5k 测试餐展示了一次真实推理记录。切换营养指标，观察策略权重如何变化，以及一次食材复核怎样影响最终估计。">Follow a recorded Nutrition5k prediction. Switch nutrients to see how the strategy weights change, then compare the estimates before and after a single ingredient match is reviewed.</span></p>
     <div class="case-layout">
       <div class="case-image-side">
         <figure class="meal-view">
-          <div class="photo-wrap"><img id="case-photo" src="assets/meal-photo.webp" alt="Nutrition5k 测试餐的原始俯视照片" loading="lazy"></div>
-          <figcaption><span><span data-en="Model input">模型输入</span></span><div class="photo-buttons" role="group" aria-label="选择餐图视图" data-en-aria="Select image view"><button type="button" data-image-view="full" aria-pressed="true"><span data-en="Full image">原图</span></button><button type="button" data-image-view="roi" aria-pressed="false"><span data-en="ROI crop">局部 ROI</span></button></div></figcaption>
+          <div class="photo-wrap"><img id="case-photo" src="assets/meal-photo.webp" alt="Original overhead photograph of the Nutrition5k test meal" loading="lazy"></div>
+          <figcaption><span><span data-zh="模型输入">Model input</span></span><div class="photo-buttons" role="group" aria-label="Select image view" data-zh-aria="选择餐图视图"><button type="button" data-image-view="full" aria-pressed="true"><span data-zh="原图">Full image</span></button><button type="button" data-image-view="roi" aria-pressed="false"><span data-zh="局部 ROI">ROI crop</span></button></div></figcaption>
         </figure>
-        <dl class="mass-readout"><div><dt><span data-en="Full image">整图估重</span></dt><dd>120 <small>g</small></dd></div><div><dt><span data-en="Full + crop">整图＋局部</span></dt><dd>180 <small>g</small></dd></div><div><dt><span data-en="Final mass">最终估重</span></dt><dd>120 <small>g</small></dd></div></dl>
+        <dl class="mass-readout"><div><dt><span data-zh="整图估重">Full image</span></dt><dd>120 <small>g</small></dd></div><div><dt><span data-zh="整图＋局部">Full + crop</span></dt><dd>180 <small>g</small></dd></div><div><dt><span data-zh="最终估重">Final mass</span></dt><dd>120 <small>g</small></dd></div></dl>
       </div>
-      <div id="explorer"><noscript>请启用 JavaScript 以切换营养指标。此餐的最终预测为能量 108.0 kcal、蛋白质 13.1 g、脂肪 7.9 g、碳水化合物 9.2 g。</noscript></div>
+      <div id="explorer"><noscript>Enable JavaScript to switch nutrients. The meal estimates are 108.0 kcal of energy, 13.1 g of protein, 7.9 g of fat and 9.2 g of carbohydrate. / 请启用 JavaScript 以切换营养指标。此餐的最终预测为能量 108.0 kcal、蛋白质 13.1 g、脂肪 7.9 g、碳水化合物 9.2 g。</noscript></div>
     </div>
   </section>
   <section class="results-section" id="downstream" aria-labelledby="downstream-title">
     <div class="wrap">
-      <div class="section-heading"><h2 id="downstream-title"><span data-en="Downstream health tasks">下游健康任务</span></h2></div>
+      <div class="section-heading"><h2 id="downstream-title"><span data-zh="下游健康任务">Downstream health tasks</span></h2></div>
       <div id="health-figures"></div>
       <details class="score-details" id="evaluation-details">
-        <summary><span data-en="View scores and evaluation settings">查看具体数值与评估设置</span></summary>
+        <summary><span data-zh="查看具体数值与评估设置">View scores and evaluation settings</span></summary>
         <div id="results-view"></div>
       </details>
     </div>
@@ -154,9 +154,9 @@
   <section class="results-section" id="citation" aria-labelledby="citation-title">
     <div class="wrap publication-grid">
       <div>
-        <div class="section-heading"><h2 id="citation-title"><span data-en="Cite this work">引用本工作</span></h2></div>
+        <div class="section-heading"><h2 id="citation-title"><span data-zh="引用本工作">Cite this work</span></h2></div>
         <div class="citation-box">
-          <div class="citation-tools"><strong>BibTeX</strong><div><button type="button" id="copy-citation"><span data-en="Copy">复制</span></button><a href="nutricue.bib" download><span data-en="Download .bib">下载 .bib</span></a></div></div>
+          <div class="citation-tools"><strong>BibTeX</strong><div><button type="button" id="copy-citation"><span data-zh="复制">Copy</span></button><a href="nutricue.bib" download><span data-zh="下载 .bib">Download .bib</span></a></div></div>
           <pre><code id="bibtex-entry">@misc{yu2026nutricue,
   author = {Yu, Dongjian and Wang, Yan},
   title  = {{NutriCue}: Training-Free Agents for Nutrient Estimation to Support Dietary Health},
@@ -167,18 +167,18 @@
         <span class="citation-status" role="status" aria-live="polite" id="copy-status"></span>
       </div>
       <div id="contact">
-        <div class="section-heading"><h2 id="contact-title"><span data-en="Contact">联系作者</span></h2></div>
-        <p><span data-en="For questions about the method, results or prediction examples, email Dongjian Yu.">如对方法、实验结果或预测示例有疑问，欢迎来信联系 Dongjian Yu。</span></p>
+        <div class="section-heading"><h2 id="contact-title"><span data-zh="联系作者">Contact</span></h2></div>
+        <p><span data-zh="如对方法、实验结果或预测示例有疑问，欢迎来信联系 Dongjian Yu。">For questions about the method, results or prediction examples, email Dongjian Yu.</span></p>
         <div class="contact-links">
           <a class="author-contact-link" href="mailto:yudongjian4@163.com">yudongjian4@163.com</a>
-          <a class="author-contact-link" href="https://yudongjian.github.io/Dongjian-Yu/" target="_blank" rel="noopener"><span data-en="Dongjian Yu’s homepage">余东建的个人主页</span></a>
+          <a class="author-contact-link" href="https://yudongjian.github.io/Dongjian-Yu/" target="_blank" rel="noopener"><span data-zh="余东建的个人主页">Dongjian Yu’s homepage</span></a>
         </div>
       </div>
     </div>
   </section>
   </div>
 </main>
-<footer class="wrap foot"><a class="wordmark" href="#home"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>NutriCue</a><a class="inline-link" href="assets/paper-framework-zh.pdf" data-framework download="NutriCue-framework-zh.pdf"><span data-en="Download the framework ">下载方法图 </span><span class="file-ext">PDF</span><svg aria-hidden="true"><use href="#down"/></svg></a></footer>
+<footer class="wrap foot"><a class="wordmark" href="#home"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>NutriCue</a><a class="inline-link" href="assets/paper-framework-en.pdf" data-framework download="NutriCue-framework-en.pdf"><span data-zh="下载方法图 ">Download the framework </span><span class="file-ext">PDF</span><svg aria-hidden="true"><use href="#down"/></svg></a></footer>
 </div>
 </body>
 </html>
