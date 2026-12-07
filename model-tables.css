@@ -5,6 +5,9 @@
 #model-tables input { accent-color: #324d3c; width: 1rem; height: 1rem; margin: 0; }
 #model-tables input:focus-visible { outline: 2px solid #a24833; outline-offset: 2px; }
 #model-tables .paper-table-scroll table { min-width: 990px; }
+@media (min-width: 1000px) {
+  #model-tables :where(th, td) { padding-inline: .29rem; }
+}
 #model-tables .paper-table-scroll .mt-method,
 #model-tables .paper-table-scroll thead tr:first-child th:nth-child(2) {
   position: sticky; left: 0; z-index: 1; min-width: 9.4rem; text-align: left; background: #fdfdf9;

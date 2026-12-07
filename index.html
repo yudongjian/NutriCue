@@ -73,19 +73,11 @@
   <section id="abstract" class="paper-abstract" aria-labelledby="abstract-title">
     <div class="wrap abstract-layout">
       <h2 id="abstract-title"><span data-en="Abstract">摘要</span></h2>
-      <details class="abstract-disclosure">
-        <summary>
-          <span class="abstract-expand" data-en="Read full abstract">展开完整摘要</span>
-          <span class="abstract-collapse" data-en="Collapse abstract">收起摘要</span>
-          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </summary>
-        <div class="abstract-body">
-          <p data-en="Assessing the nutritional content of everyday food provides a foundation for dietary monitoring and personalized health management. Multimodal large language models have recently shown promise in image-based dietary assessment, but accurately estimating the energy and macronutrient content of a meal remains challenging. To address this challenge, we introduce NutriCue, a training-free framework for food nutrition assessment that draws on cues from meal images and food composition data.">日常餐食的营养评估为膳食监测和个性化健康管理提供了重要依据。近年来，多模态大语言模型在基于图像的膳食评估中展现出潜力，但准确估计整餐的能量和宏量营养素含量仍是一项挑战。为此，我们提出 NutriCue，一种无需训练的餐食营养评估框架，利用餐食图像与食物成分数据提供的线索进行估计。</p>
-          <p data-en="First, we introduce Dual-Context Mass Estimation (DCME), which estimates food mass using the full image and a food region cropped by the model. We then introduce History-Guided Reinforcement Learning Fusion (HG-RL), which uses past errors on similar meals to weight candidate estimates separately for meal mass and each nutrient. Finally, we introduce Gain-Guided Review (GGR) to prioritize the ingredient match whose review is expected to reduce meal-level nutrient error the most.">首先，我们提出双上下文重量估计（DCME），利用整图和模型自行裁剪的食物区域估计食物重量。随后，我们设计历史引导的强化学习融合（HG-RL），根据不同策略在相似餐食上的历史误差，分别为整餐重量和每项营养指标的候选估计加权。最后，我们引入增益引导的复核（GGR），优先核查预计最能降低整餐营养估计误差的食材匹配结果。</p>
-          <p data-en="NutriCue outperforms prior state-of-the-art methods on multiple nutrient estimation benchmarks and improves accuracy across a range of open- and closed-weight models. It also supports weight management and healthy eating through more accurate body weight forecasts and personalized meal recommendations.">NutriCue 在多个营养估计基准上超过了此前表现最佳的方法，并提高了多种开放权重和闭源模型的预测精度。它还提高了体重变化预测和个性化餐食推荐的准确性，为体重管理和健康饮食提供支持。</p>
-        </div>
-      </details>
-      <p class="abstract-preview" data-en="NutriCue estimates meal mass, energy and macronutrient content from a single image without updating model parameters. It combines visual and food composition cues, weighting candidate estimates for each target according to past errors on similar meals.">NutriCue 从单张餐食图像估计整餐重量、能量和宏量营养素含量，无需更新模型参数。它结合图像与食物成分线索，根据各项策略在相似餐食上的历史误差，为每项指标的候选估计加权。</p>
+      <div class="abstract-body">
+        <p data-en="Assessing the nutritional content of everyday food provides a foundation for dietary monitoring and personalized health management. Multimodal large language models have recently shown promise in image-based dietary assessment, but accurately estimating the energy and macronutrient content of a meal remains challenging. To address this challenge, we introduce NutriCue, a training-free framework for food nutrition assessment that draws on cues from meal images and food composition data.">日常餐食的营养评估为膳食监测和个性化健康管理提供了重要依据。近年来，多模态大语言模型在基于图像的膳食评估中展现出潜力，但准确估计整餐的能量和宏量营养素含量仍是一项挑战。为此，我们提出 NutriCue，一种无需训练的餐食营养评估框架，利用餐食图像与食物成分数据提供的线索进行估计。</p>
+        <p data-en="First, we introduce Dual-Context Mass Estimation (DCME), which estimates food mass using the full image and a food region cropped by the model. We then introduce History-Guided Reinforcement Learning Fusion (HG-RL), which uses past errors on similar meals to weight candidate estimates separately for meal mass and each nutrient. Finally, we introduce Gain-Guided Review (GGR) to prioritize the ingredient match whose review is expected to reduce meal-level nutrient error the most.">首先，我们提出双上下文重量估计（DCME），利用整图和模型自行裁剪的食物区域估计食物重量。随后，我们设计历史引导的强化学习融合（HG-RL），根据不同策略在相似餐食上的历史误差，分别为整餐重量和每项营养指标的候选估计加权。最后，我们引入增益引导的复核（GGR），优先核查预计最能降低整餐营养估计误差的食材匹配结果。</p>
+        <p data-en="NutriCue outperforms prior state-of-the-art methods on multiple nutrient estimation benchmarks and improves accuracy across a range of open- and closed-weight models. It also supports weight management and healthy eating through more accurate body weight forecasts and personalized meal recommendations.">NutriCue 在多个营养估计基准上超过了此前表现最佳的方法，并提高了多种开放权重和闭源模型的预测精度。它还提高了体重变化预测和个性化餐食推荐的准确性，为体重管理和健康饮食提供支持。</p>
+      </div>
     </div>
   </section>
   <section class="method-section" id="method" aria-labelledby="method-title">
