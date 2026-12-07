@@ -12,9 +12,6 @@
     english: element.dataset.en ?? element.dataset.enAlt ?? element.dataset.enAria,
     chinese: element.hasAttribute("data-en") ? element.textContent : element.getAttribute(element.hasAttribute("data-en-alt") ? "alt" : "aria-label")
   }));
-  const localizedLinks = [...document.querySelectorAll("a[data-en-href]")].map(link => ({
-    link, zh: link.getAttribute("href"), en: link.dataset.enHref
-  }));
   const photo = document.getElementById("case-photo");
   const photoButtons = [...document.querySelectorAll("[data-image-view]")];
   const photos = {
@@ -37,7 +34,6 @@
       else element.setAttribute(property, value);
     }
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.language === lang)));
-    for (const {link, zh, en} of localizedLinks) link.href = lang === "en" ? en : zh;
     for (const link of document.querySelectorAll("[data-framework]")) {
       link.href = "assets/paper-framework-" + lang + ".pdf";
       if (link.hasAttribute("download")) link.download = "NutriCue-framework-" + lang + ".pdf";
