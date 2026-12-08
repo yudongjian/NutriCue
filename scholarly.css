@@ -32,7 +32,7 @@ body {
 .site-head { border: 1px solid #181d1b; background: #181d1b; color: #fff; }
 .nav-row { height: 49px; gap: 2rem; }
 .site-head .wordmark { font: 760 1.13rem/1 var(--research-sans); letter-spacing: -.035em; }
-.site-head .brand-mark { width: 1.22rem; height: 1.22rem; color: #d8e6cf; }
+.site-head .brand-mark { width: 1.5rem; height: 1.5rem; }
 .nav-row nav a { color: #f5f6f3; font-size: .875rem; }
 .nav-row nav a:hover { color: #cde2bd; }
 .language-switch { border-color: #737971; border-radius: .23rem; }
