@@ -2,40 +2,11 @@
   const root = document.getElementById('paper-table');
   if (!root) return;
 
-  // Table 1 of the manuscript: energy, mass, fat, carbohydrate, protein
-  // (MAE and pMAE for each), followed by the reported five-target mean pMAE.
-  const datasets = [
-    {name: 'Nutrition5k', rows: [
-      [121.9,48.1,80.2,41.8,9.0,65.7,11.7,61.6,7.1,44.5,52.3],
-      [121.6,48.0,80.1,41.7,8.9,65.3,11.7,61.1,7.1,44.8,52.2],
-      [111.6,44.1,71.2,37.1,8.8,64.4,9.6,50.5,6.5,40.7,47.4],
-      [126.3,49.8,67.7,36.3,9.2,67.0,12.2,64.0,7.2,45.3,52.5],
-      [111.2,43.9,66.9,35.8,8.7,63.3,9.8,51.2,7.0,43.6,47.6],
-      [164.9,52.9,123.7,46.7,null,null,null,null,null,null,null],
-      [109.7,43.3,66.7,34.7,8.5,62.2,9.7,50.8,7.0,44.0,47.0],
-      [83.7,32.7,51.3,25.8,7.0,54.4,8.7,44.1,6.6,38.0,39.0]
-    ]},
-    {name: 'OmniFood8K', rows: [
-      [155.2,40.6,62.4,30.2,16.6,60.5,19.3,84.3,7.1,58.2,54.8],
-      [155.4,40.7,61.9,29.9,16.6,60.4,19.3,84.2,7.1,58.0,54.6],
-      [165.2,43.2,45.5,22.0,16.8,61.3,14.7,64.4,6.6,53.6,48.9],
-      [181.6,47.5,44.6,22.3,18.0,65.6,17.5,76.4,6.4,52.2,52.8],
-      [184.1,48.2,45.7,23.0,18.1,65.9,13.7,59.9,6.5,53.0,50.0],
-      [224.6,57.9,102.0,50.7,null,null,null,null,null,null,null],
-      [139.1,36.4,43.5,21.0,10.8,39.6,17.9,78.4,6.7,55.0,46.1],
-      [137.1,35.9,32.7,15.8,13.9,51.0,12.9,56.5,5.7,46.9,41.2]
-    ]},
-    {name: 'ACETADA (AU)', rows: [
-      [163.5,24.2,254.1,30.5,9.1,37.8,21.2,27.8,12.7,36.3,31.3],
-      [163.8,24.6,255.1,30.6,9.0,37.6,20.7,27.3,12.7,36.3,31.3],
-      [162.9,24.1,174.4,20.9,9.0,37.7,24.1,31.7,12.2,35.1,29.9],
-      [222.7,32.9,175.4,20.9,13.1,54.6,30.5,40.1,12.1,34.7,36.6],
-      [186.9,27.6,174.6,20.8,8.9,37.2,24.5,32.2,13.7,39.3,31.4],
-      [250.6,37.5,368.7,45.6,null,null,null,null,null,null,null],
-      [163.5,24.2,167.3,20.1,9.1,37.8,21.2,27.8,12.7,36.3,29.2],
-      [132.6,18.5,102.4,13.2,8.8,33.5,20.0,24.7,8.3,23.8,22.8]
-    ]}
-  ];
+  // Table 1. Keep the original picker labels and the manuscript's row order.
+  const datasets = Object.entries(window.benchmarks.main).map(([key, methods]) => ({
+    name: key === 'ACETADA' ? 'ACETADA (AU)' : key,
+    rows: methods.map(([, scores]) => scores)
+  }));
   const labels = {
     zh: {
       choose: '结果表数据集', caption: name => name + ' 上的整餐营养估计', table: '表 1',
@@ -43,8 +14,8 @@
       methods: ['直接提示','自一致性直接预测','结构化分解（无知识库）','RAG 加权前 K 项','RAG + 视觉语言模型选择','DietAI24','Open-KNEAD','NutriCue'],
       hint: '左右滑动查看全部指标', missing: '未报告',
       metric: 'MAE 为平均绝对误差。最后一列为五项指标 pMAE 的算术平均。各列数值越低越好，粗体为该列最低值。',
-      origin: 'NutriCue 以 Gemma 4 26B-A4B-it 为骨干模型。基线采用论文表 1 引用的比较结果。',
-      full: 'NutriCue 在该数据集的完整官方测试集上评估。', subset: 'NutriCue 的 ACETADA 结果基于 151 份餐食。'
+      origin: 'DietAI24 的结果引自原文，其余方法均以 Gemma 4 26B-A4B-it 为骨干模型。',
+      full: '采用数据集官方的训练集与测试集划分。', subset: 'ACETADA 按参与者划分，参考集含 639 份餐食，测试集含 161 份餐食。'
     },
     en: {
       choose: 'Dataset for the results table', caption: name => 'Meal-level nutrition estimation on ' + name, table: 'Table 1',
@@ -52,8 +23,8 @@
       methods: ['Direct prompting','Self-consistency direct','Structured decomposition (no KB)','RAG, weighted top-K','RAG + VLM pick','DietAI24','Open-KNEAD','NutriCue'],
       hint: 'Scroll horizontally to see all metrics', missing: 'Not reported',
       metric: 'MAE denotes mean absolute error. The final column averages pMAE across all five targets. Lower is better. Bold marks the lowest value in each column.',
-      origin: 'NutriCue uses Gemma 4 26B-A4B-it. Baseline values are the comparison results reported in the manuscript’s Table 1.',
-      full: 'NutriCue was evaluated on the full official test set.', subset: 'The ACETADA result for NutriCue covers 151 meals.'
+      origin: 'DietAI24 scores come from the original study. All other methods use Gemma 4 26B-A4B-it.',
+      full: 'We use the official train/test split.', subset: 'The participant-level split for ACETADA includes 639 reference meals and 161 test meals.'
     }
   };
   let selected = 0;

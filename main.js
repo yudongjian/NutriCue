@@ -15,8 +15,8 @@
   const photo = document.getElementById("case-photo");
   const photoButtons = [...document.querySelectorAll("[data-image-view]")];
   const photos = {
-    full: ["assets/meal-photo.webp", "Nutrition5k 测试餐的原始俯视照片", "Original overhead photograph of the Nutrition5k test meal"],
-    roi: ["assets/meal-roi.webp", "冻结模型从同一张餐食照片定位并裁剪的食物区域", "Food region located and cropped by the frozen model from the same photograph"]
+    full: ["assets/examples/meal-254-full.jpg", "OmniFood8K 测试餐 254 的原始俯视照片", "Original overhead photograph of OmniFood8K test meal 254"],
+    roi: ["assets/examples/meal-254.webp", "图 4 中展示的食物区域", "Food region shown in Figure 4"]
   };
   let view = "full";
   function setPhoto() {
@@ -34,12 +34,6 @@
       else element.setAttribute(property, value);
     }
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.language === lang)));
-    for (const link of document.querySelectorAll("[data-framework]")) {
-      link.href = "assets/paper-framework-" + lang + ".pdf";
-      if (link.hasAttribute("download")) link.download = "NutriCue-framework-" + lang + ".pdf";
-    }
-    document.getElementById("framework-image").src = "assets/framework-" + lang + ".webp";
-    document.querySelector("[data-trace-figure]").href = lang === "en" ? "assets/framework.pdf" : "assets/framework-zh.pdf";
     setPhoto();
     if (updateUrl) {
       const url = new URL(location.href);

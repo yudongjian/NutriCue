@@ -2,137 +2,137 @@ window.NUTRICUE_CASES = window.NUTRICUE_CASES || {};
 window.NUTRICUE_CASES.omni8k = [
   {
     "dataset": "OmniFood8K",
-    "id": "134",
+    "id": "1865",
     "title": {
-      "zh": "中式米饭套餐",
-      "en": "Chinese rice plate"
+      "zh": "煎蛋配米饭",
+      "en": "Rice with a fried egg"
     },
-    "image": "assets/examples/omni8k.webp",
+    "image": "assets/examples/rice.webp",
     "model": "Qwen3.5-27B (GPTQ INT4)",
     "source": {
-      "zh": "OmniFood8K 测试集 · 餐食 134 · 相机 4",
-      "en": "OmniFood8K test set · Meal 134 · Camera 4"
+      "zh": "OmniFood8K 测试集 · 餐食 1865 · 论文图 3(b)",
+      "en": "OmniFood8K test set · Meal 1865 · Figure 3(b)"
     },
     "metrics": {
       "mass": [
-        135.0,
+        148.0,
         210.0,
-        185.0034955379429
+        157.7
       ],
       "energy": [
-        229.32268471173376,
-        245.0,
-        227.37425149690472
+        366.4,
+        320.0,
+        353.2
       ],
       "protein": [
-        6.33889617462085,
-        9.0,
-        7.740842765022084
+        9.8,
+        18.0,
+        9.4
       ],
       "fat": [
-        16.1094199271454,
-        8.0,
-        19.334912451952473
+        27.2,
+        14.0,
+        26.6
       ],
       "carb": [
-        15.0043854466936,
-        38.0,
-        33.41157213279394
+        21.5,
+        32.0,
+        18.2
       ]
     },
     "note": {
-      "zh": "这份米饭套餐的参考能量为 229.3 kcal。直接预测为 245.0 kcal，NutriCue 为 227.4 kcal，绝对误差由 15.7 降至 1.9 kcal。",
-      "en": "The rice plate has a reference energy of 229.3 kcal. Direct prompting estimated 245.0 kcal and NutriCue estimated 227.4 kcal, reducing absolute error from 15.7 to 1.9 kcal."
+      "zh": "这份煎蛋米饭的脂肪参考值为 27.2 g。NutriCue 估计为 26.6 g，直接预测为 14.0 g。",
+      "en": "The rice and fried egg had a reference fat content of 27.2 g. NutriCue estimated 26.6 g, compared with 14.0 g from direct prompting."
     }
   },
   {
     "dataset": "OmniFood8K",
-    "id": "4066",
+    "id": "3260",
     "title": {
-      "zh": "香煎鱼配炒蛋",
-      "en": "Pan-fried fish with scrambled eggs"
+      "zh": "鲜虾配米饭和青菜",
+      "en": "Prawns with rice and greens"
     },
-    "image": "assets/examples/omni8k-4066.webp",
+    "image": "assets/examples/prawns.webp",
     "model": "Qwen3.5-27B (GPTQ INT4)",
     "source": {
-      "zh": "OmniFood8K 测试集 · 餐食 4066 · 相机 4",
-      "en": "OmniFood8K test set · Meal 4066 · Camera 4"
+      "zh": "OmniFood8K 测试集 · 餐食 3260 · 论文图 3(b)",
+      "en": "OmniFood8K test set · Meal 3260 · Figure 3(b)"
     },
     "metrics": {
       "mass": [
-        137.6,
-        145.0,
-        135.02763897884657
+        232.5,
+        280.0,
+        224.5
       ],
       "energy": [
-        244.23301954505973,
-        185.0,
-        249.2363205709074
+        292.0,
+        320.0,
+        311.1
       ],
       "protein": [
-        9.24834785855547,
-        18.0,
-        13.719852913591232
+        6.3,
+        22.0,
+        6.9
       ],
       "fat": [
-        19.6366521488678,
+        17.8,
         8.0,
-        15.793279704248285
+        20.2
       ],
       "carb": [
-        8.28987118768203,
-        12.0,
-        9.130932071547324
+        26.7,
+        45.0,
+        29.5
       ]
     },
     "note": {
-      "zh": "这盘鱼配有韭黄炒蛋、海鲜菇和花生。能量参考值为 244.2 kcal，直接预测为 185.0 kcal，NutriCue 为 249.2 kcal。",
-      "en": "The fish is served with eggs and yellow chives, mushrooms, and peanuts. Direct prompting estimated 185.0 kcal and NutriCue estimated 249.2 kcal, against a reference of 244.2 kcal."
+      "zh": "直接预测将这份餐食的蛋白质含量估为 22.0 g。NutriCue 估计为 6.9 g，仅比参考值 6.3 g 高 0.6 g。",
+      "en": "Direct prompting estimated 22.0 g of protein for this meal. NutriCue estimated 6.9 g, just 0.6 g above the reference of 6.3 g."
     }
   },
   {
     "dataset": "OmniFood8K",
     "id": "7686",
     "title": {
-      "zh": "西瓜油桃果盘",
+      "zh": "西瓜和油桃",
       "en": "Watermelon and nectarines"
     },
-    "image": "assets/examples/omni8k-7686.webp",
+    "image": "assets/examples/fruit.webp",
     "model": "Qwen3.5-27B (GPTQ INT4)",
     "source": {
-      "zh": "OmniFood8K 测试集 · 餐食 7686 · 相机 4",
-      "en": "OmniFood8K test set · Meal 7686 · Camera 4"
+      "zh": "OmniFood8K 测试集 · 餐食 7686 · 论文图 3(b)",
+      "en": "OmniFood8K test set · Meal 7686 · Figure 3(b)"
     },
     "metrics": {
       "mass": [
         657.0,
         480.0,
-        750.0
+        599.2
       ],
       "energy": [
-        352.3343690248566,
+        352.3,
         210.0,
-        316.0614570760464
+        362.6
       ],
       "protein": [
-        6.1236,
+        6.1,
         2.0,
-        3.2298255760706147
+        4.6
       ],
       "fat": [
-        1.6023,
+        1.6,
         1.0,
-        1.6821973519674862
+        1.2
       ],
       "carb": [
-        82.6523,
+        82.7,
         54.0,
-        78.45761116182413
+        66.9
       ]
     },
     "note": {
-      "zh": "这盘水果含有 82.7 g 碳水化合物。NutriCue 的估计从直接预测的 54.0 g 提高到 78.5 g；能量估计也从 210.0 提高到 316.1 kcal，更接近 352.3 kcal 的参考值。",
-      "en": "The fruit plate contains 82.7 g of carbohydrate. NutriCue estimated 78.5 g, compared with 54.0 g from direct prompting. Its energy estimate also moved closer to the 352.3 kcal reference, from 210.0 to 316.1 kcal."
+      "zh": "这盘水果的能量参考值为 352.3 kcal。直接预测为 210.0 kcal，NutriCue 为 362.6 kcal。两种方法都低估了水果的总重。",
+      "en": "The fruit had a reference energy of 352.3 kcal. Direct prompting estimated 210.0 kcal and NutriCue estimated 362.6 kcal. Both methods underestimated the total mass."
     }
   }
 ];

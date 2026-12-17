@@ -2,137 +2,137 @@ window.NUTRICUE_CASES = window.NUTRICUE_CASES || {};
 window.NUTRICUE_CASES.acetada = [
   {
     "dataset": "ACETADA",
-    "id": "acetada_0521",
-    "model": "Qwen3.5-9B",
+    "id": "acetada_0537",
     "title": {
       "zh": "水波蛋配吐司",
-      "en": "Poached egg with toast"
+      "en": "Poached eggs with toast"
     },
-    "image": "assets/examples/ace-0521.webp",
+    "image": "assets/examples/toast.webp",
+    "model": "Qwen3.5-27B (GPTQ INT4)",
     "source": {
-      "zh": "餐前实测总重 348.5 g，包含水波蛋、吐司、黄油及 250.5 g 馥芮白咖啡。营养参考值根据实测份量与 AUSNUT 食物成分表换算。",
-      "en": "The measured serving of 348.5 g includes a poached egg, toast, butter and a 250.5 g flat white. Nutrient references use the measured portions and AUSNUT food composition data."
+      "zh": "ACETADA 餐前照片 · 参考值根据实测份量和 AUSNUT 食物成分数据计算。",
+      "en": "ACETADA pre-meal photograph. Nutrient references use the measured portions and AUSNUT food composition data."
     },
     "metrics": {
       "mass": [
-        348.5,
-        185,
-        412.5
+        646.9,
+        580.0,
+        610.7
       ],
       "energy": [
-        372.5843690248566,
-        240,
-        412.86349570706676
+        591.5,
+        890.0,
+        739.0
       ],
       "protein": [
-        17.2244,
-        12,
-        15.752868116709308
+        23.6,
+        32.0,
+        29.1
       ],
       "fat": [
-        19.2616,
-        14,
-        21.63746558357135
+        33.7,
+        45.0,
+        32.3
       ],
       "carb": [
-        31.9123,
-        22,
-        36.400958279147154
+        44.9,
+        88.0,
+        64.1
       ]
     },
     "note": {
-      "zh": "直接预测将这份早餐估为 240.0 kcal，NutriCue 估为 412.9 kcal，更接近 372.6 kcal 的参考值。蛋白质估计由 12.0 g 调整到 15.8 g，参考值为 17.2 g。",
-      "en": "Direct prompting estimated 240.0 kcal. NutriCue estimated 412.9 kcal, closer to the 372.6 kcal reference. The protein estimate moved from 12.0 to 15.8 g against a reference of 17.2 g."
+      "zh": "水波蛋配吐司这份早餐的能量参考值为 591.5 kcal。直接预测与 NutriCue 均偏高，绝对误差从 298.5 降至 147.5 kcal。",
+      "en": "Both estimates exceeded the breakfast’s reference energy of 591.5 kcal. NutriCue reduced the absolute error from 298.5 to 147.5 kcal."
     }
   },
   {
     "dataset": "ACETADA",
-    "id": "acetada_0598",
-    "model": "Qwen3.5-9B",
+    "id": "acetada_0090",
     "title": {
-      "zh": "鸡肉寿司卷",
-      "en": "Chicken sushi rolls"
+      "zh": "鸡肉寿司配水果沙拉",
+      "en": "Chicken sushi with fruit salad"
     },
-    "image": "assets/examples/ace-0598.webp",
+    "image": "assets/examples/sushi.webp",
+    "model": "Qwen3.5-27B (GPTQ INT4)",
     "source": {
-      "zh": "餐前实测份量包含鸡肉寿司、水果沙拉、酱油、腌姜及 245.4 g 可乐。营养参考值由实测份量与 AUSNUT 食物成分表换算。",
-      "en": "The measured serving includes chicken sushi, fruit salad, soy sauce, pickled ginger and 245.4 g of cola. Nutrient references use the measured portions and AUSNUT food composition data."
+      "zh": "ACETADA 餐前照片 · 参考值根据实测份量和 AUSNUT 食物成分数据计算。",
+      "en": "ACETADA pre-meal photograph. Nutrient references use the measured portions and AUSNUT food composition data."
     },
     "metrics": {
       "mass": [
-        608.8,
-        385,
-        653.9
+        585.9,
+        450.0,
+        611.9
       ],
       "energy": [
-        476.8769120458891,
-        412,
-        489.0169218025157
+        331.6,
+        420.0,
+        377.1
       ],
       "protein": [
-        15.2541,
-        18.5,
-        12.683575488128714
+        11.1,
+        18.0,
+        14.4
       ],
       "fat": [
-        2.0238,
-        14.2,
-        10.203979272434115
+        1.7,
+        12.0,
+        8.1
       ],
       "carb": [
-        96.8547,
-        52.3,
-        78.60826833416476
+        64.5,
+        65.0,
+        64.4
       ]
     },
     "note": {
-      "zh": "能量估计从 412.0 调整到 489.0 kcal，接近 476.9 kcal 的参考值。整餐重量的绝对误差也从 223.8 g 降至 45.1 g。",
-      "en": "The energy estimate changed from 412.0 to 489.0 kcal, closer to the reference of 476.9 kcal. Absolute error in meal mass fell from 223.8 to 45.1 g."
+      "zh": "这份寿司和水果沙拉的重量参考值为 585.9 g。NutriCue 将估重的绝对误差从 135.9 降至 26.0 g，能量的绝对误差也从 88.4 降至 45.5 kcal。",
+      "en": "For the chicken sushi with fruit salad, NutriCue reduced the absolute mass error from 135.9 to 26.0 g and the absolute energy error from 88.4 to 45.5 kcal."
     }
   },
   {
     "dataset": "ACETADA",
-    "id": "acetada_0519",
-    "model": "Qwen3.5-9B",
+    "id": "acetada_0317",
     "title": {
-      "zh": "菠菜奶酪意式面卷",
-      "en": "Spinach and ricotta cannelloni"
+      "zh": "泰式罗勒鸡配水果沙拉",
+      "en": "Thai basil chicken with fruit salad"
     },
-    "image": "assets/examples/ace-cannelloni.webp",
+    "image": "assets/examples/basil.webp",
+    "model": "Qwen3.5-27B (GPTQ INT4)",
     "source": {
-      "zh": "按参与者划分的测试集。餐前实测重量包括面卷 380.7 g 和蒸蔬菜 143.8 g。营养参考值由实测份量与 AUSNUT 成分表换算。",
-      "en": "Participant-held-out test set. The measured portions were 380.7 g of cannelloni and 143.8 g of steamed vegetables. Nutrient references use measured portions and AUSNUT composition data."
+      "zh": "ACETADA 餐前照片 · 参考值根据实测份量和 AUSNUT 食物成分数据计算。",
+      "en": "ACETADA pre-meal photograph. Nutrient references use the measured portions and AUSNUT food composition data."
     },
     "metrics": {
       "mass": [
-        524.5,
-        420,
-        577.7
+        838.9,
+        520.0,
+        735.1
       ],
       "energy": [
-        519.9467017208412,
-        580,
-        515.4342219415347
+        658.3,
+        680.0,
+        649.3
       ],
       "protein": [
-        33.7717,
-        22,
-        26.833509241995362
+        57.3,
+        32.0,
+        38.9
       ],
       "fat": [
-        16.6577,
-        28,
-        22.15227174829787
+        35.5,
+        24.0,
+        24.2
       ],
       "carb": [
-        49.008,
-        65,
-        61.188021782663704
+        22.8,
+        85.0,
+        74.9
       ]
     },
     "note": {
-      "zh": "能量参考值为 519.9 kcal。直接预测高估至 580.0 kcal，NutriCue 估为 515.4 kcal，距参考值约 4.5 kcal。",
-      "en": "Direct prompting estimated 580.0 kcal against a reference of 519.9 kcal. NutriCue estimated 515.4 kcal, about 4.5 kcal below the reference."
+      "zh": "NutriCue 的能量估计为 649.3 kcal，与参考值 658.3 kcal 相差 9.0 kcal。碳水化合物估计仍偏高，预测为 74.9 g，参考值为 22.8 g。",
+      "en": "NutriCue estimated 649.3 kcal, within 9.0 kcal of the 658.3 kcal reference. The carbohydrate estimate remained high at 74.9 g against a reference of 22.8 g."
     }
   }
 ];

@@ -4,6 +4,10 @@ title: "NutriCue: Training-Free Agents for Nutrient Estimation to Support Dietar
 authors:
   - family-names: Yu
     given-names: Dongjian
+  - family-names: Min
+    given-names: Weiqing
+  - family-names: Jiang
+    given-names: Shuqiang
   - family-names: Wang
     given-names: Yan
 url: "https://yudongjian.github.io/NutriCue/"
@@ -13,7 +17,11 @@ preferred-citation:
   authors:
     - family-names: Yu
       given-names: Dongjian
+    - family-names: Min
+      given-names: Weiqing
+    - family-names: Jiang
+      given-names: Shuqiang
     - family-names: Wang
       given-names: Yan
-  year: 2026
   url: "https://yudongjian.github.io/NutriCue/"
+  year: 2026

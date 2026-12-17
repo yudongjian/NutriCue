@@ -4,51 +4,52 @@
   const explorer = document.getElementById('explorer');
   if (!explorer) return;
 
-  // Nutrition5k, dish_1564773876. Only meal-level trace values are embedded here.
+  // OmniFood8K 254, Fig. 4. The review baseline uses the weighted ingredient matches.
+  // CA-HGF weights stay fixed during GGR. The final totals include HNDC.
   const words = {
     zh: {
       labels: { energy: '能量', protein: '蛋白质', fat: '脂肪', carb: '碳水化合物' },
       routes: ['图像直接预测', '整餐密度换算', '逐食材检索'],
-      headings: ['估计策略', '候选估计', 'HG-RL 权重'],
+      headings: ['估计策略', '候选估计', 'CA-HGF 权重'],
       tabs: '选择营养指标', review: 'GGR 食材复核', stage: 'GGR 食材复核阶段',
-      before: '复核前', after: '复核后', caption: '候选估计及 HG-RL 权重',
+      before: '复核前', after: '复核后', caption: '候选估计及 CA-HGF 权重',
       title: label => '整餐' + label + ' · 加权估计',
-      noteBefore: '当前展示原始食材匹配。切换至「复核后」可查看核查樱桃番茄条目对估计值的影响。',
-      noteAfter: (label, before, after, unit) => 'GGR 将樱桃番茄匹配到生番茄条目。复核后，检索分支的整餐' + label + '估计由 ' + before + ' 降至 ' + after + ' ' + unit + '。',
+      noteBefore: '复核前，可见食材使用候选条目的加权平均营养密度。切换至「复核后」查看花椰菜匹配对整餐估计的影响。',
+      noteAfter: (label, before, after, unit) => 'GGR 将花椰菜匹配到不额外加油的熟花椰菜条目。检索分支的整餐' + label + '估计由 ' + before + ' 降至 ' + after + ' ' + unit + '。经 HNDC 校准后，整餐' + label + '的最终预测为 ' + current.final.toFixed(1) + ' ' + unit + '。',
       announce: (label, stage, total) => label + '，' + stage + '加权估计 ' + total
     },
     en: {
       labels: { energy: 'Energy', protein: 'Protein', fat: 'Fat', carb: 'Carbs' },
       routes: ['Direct image estimate', 'Mass × nutrient density', 'Ingredient lookup'],
-      headings: ['Strategy', 'Estimate', 'HG-RL weight'],
+      headings: ['Strategy', 'Estimate', 'CA-HGF weight'],
       tabs: 'Choose a nutrient', review: 'GGR ingredient review', stage: 'Stage of ingredient review',
-      before: 'Before review', after: 'After review', caption: 'Candidate estimates and their HG-RL weights',
+      before: 'Before review', after: 'After review', caption: 'Candidate estimates and their CA-HGF weights',
       title: label => 'Weighted estimate · ' + label,
-      noteBefore: 'These estimates use the original ingredient match. Select “After review” to see how checking the cherry tomato entry changes the result.',
-      noteAfter: (label, before, after, unit) => 'GGR matched the cherry tomatoes to the “Tomatoes, raw” entry. The ingredient lookup estimate for ' + label.toLowerCase() + ' fell from ' + before + ' to ' + after + ' ' + unit + ' for the whole meal.',
+      noteBefore: 'Before review, each visible ingredient uses a weighted average of its database matches. Select “After review” to see the effect of checking the cauliflower match.',
+      noteAfter: (label, before, after, unit) => 'GGR selected cooked cauliflower with no added fat. The ingredient lookup estimate for ' + label.toLowerCase() + ' fell from ' + before + ' to ' + after + ' ' + unit + '. After HNDC, the final meal estimate is ' + current.final.toFixed(1) + ' ' + unit + '.',
       announce: (label, stage, total) => label + ', weighted estimate ' + stage.toLowerCase() + ', ' + total
     }
   };
   const nutrients = [
     {
-      id: 'energy', unit: 'kcal',
-      direct: 115, density: 108, before: 193.31925289408153, after: 175.88707358791694,
-      weights: [0.0016382399938213688, 0.9982841876118697, 0.00007757239430896755]
+      id: 'energy', unit: 'kcal', final: 261.1,
+      direct: 145, density: 167.2, before: 188.56013489809072, after: 183.7628510181083,
+      weights: [0.4625857858279602, 0.015268181420569935, 0.5221460327514699]
     },
     {
-      id: 'protein', unit: 'g',
-      direct: 12.5, density: 16.2, before: 14.313864598015911, after: 13.888356589932524,
-      weights: [0.5678390662911522, 0.0002417234124011367, 0.43191921029644664]
+      id: 'protein', unit: 'g', final: 4.8,
+      direct: 5.2, density: 5.016, before: 5.259681196403554, after: 5.247546506968012,
+      weights: [0.0884183164850559, 0.9113206876854723, 0.0002609958294718303]
     },
     {
-      id: 'fat', unit: 'g',
-      direct: 4.2, density: 5.4, before: 10.13163102319604, after: 9.354878615442097,
-      weights: [0.28283639056486676, 0.0016224800465579157, 0.7155411293885753]
+      id: 'fat', unit: 'g', final: 15.3,
+      direct: 1.8, density: 1.672, before: 8.076855572259392, after: 7.694062922926567,
+      weights: [0.027579062262725048, 0.037871458634552324, 0.9345494791027226]
     },
     {
-      id: 'carb', unit: 'g',
-      direct: 8.1, density: 10.8, before: 11.034877448111267, after: 8.57389941999245,
-      weights: [0.5785112874294518, 0.41749442625652927, 0.003994286314018916]
+      id: 'carb', unit: 'g', final: 20.5,
+      direct: 28.5, density: 33.44, before: 24.33843942708796, after: 24.04260760181379,
+      weights: [0.012598072883733217, 0.08811737428114717, 0.8992845528351195]
     }
   ];
 

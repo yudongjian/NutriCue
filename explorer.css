@@ -131,3 +131,79 @@
   .nc-explorer .cx-weight { gap: .25rem; }
   .nc-explorer .cx-overview { gap: .75rem; }
 }
+
+/* Figure 4 uses the paper's numbered plate and ingredient breakdown. */
+.meal-allocation {
+  --meal-blue: #244f76;
+  --meal-rule: 1.5px solid #34414d;
+  margin-block: 1.4rem 1.75rem;
+  break-inside: avoid;
+}
+.allocation-grid {
+  display: grid;
+  grid-template-columns: 33.2% minmax(0, 1fr);
+  column-gap: 2.2%;
+  font-size: clamp(.88rem, 1.3vw, 1.03rem);
+}
+.allocation-image strong, .allocation-data thead th {
+  height: 3.1rem;
+  border-bottom: var(--meal-rule);
+}
+.allocation-image strong { display: flex; align-items: center; }
+.allocation-photo { position: relative; margin-top: .3rem; }
+.allocation-photo img { display: block; width: 100%; height: auto; }
+.allocation-photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.allocation-photo path { stroke-width: 4; }
+.allocation-photo path + path { stroke: #244f76; stroke-width: 1.9; }
+.allocation-photo text { font: 730 18px var(--research-sans); fill: white; stroke: none; }
+.allocation-data { overflow-x: auto; }
+.allocation-data table {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.28;
+}
+.allocation-data :is(th, td) { text-align: center; padding: .38em .27em; }
+.allocation-data th:first-child { text-align: left; }
+.allocation-data small { display: block; font-size: .76em; font-weight: 450; }
+.allocation-data tbody tr { border-bottom: 1px solid #cbd6e0; }
+.allocation-data :is(tbody, tfoot) th { font-weight: inherit; }
+.allocation-data tbody th div { display: flex; align-items: center; gap: .45em; }
+.meal-key {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  font-weight: 720;
+  color: #fff;
+  background: var(--meal-blue);
+}
+.meal-key.inferred { color: var(--meal-blue); background: white; border: 1.5px solid; }
+.allocation-data tfoot { border-bottom: var(--meal-rule); }
+.allocation-data tfoot tr:first-child {
+  border-block: 1.5px solid var(--meal-blue);
+  background: #eaf1f8;
+  font-weight: 720;
+}
+.meal-allocation figcaption { margin-top: .85rem; color: var(--body); font-size: .93rem; line-height: 1.6; }
+.meal-allocation figcaption strong { color: var(--ink); }
+@media (max-width: 880px) {
+  .allocation-grid { grid-template-columns: minmax(0, 1fr); row-gap: .8rem; font-size: 1rem; }
+  .allocation-image { width: min(100%, 350px); justify-self: center; }
+  .allocation-image strong { height: 2.1rem; }
+  .allocation-data table { height: auto; }
+  .allocation-data :is(th, td) { padding-block: .55em; }
+}
+@media (max-width: 590px) {
+  .allocation-data { font-size: clamp(.75rem, 3.2vw, .94rem); }
+  .allocation-data :is(th, td) { padding-inline: .18em; }
+  .allocation-data tbody th div { gap: .28em; }
+}
+@media (max-width: 350px) {
+  .allocation-data thead { font-size: .89em; }
+  .allocation-data :is(th, td) { padding-inline: .1em; }
+  .allocation-data tbody th div { gap: .18em; }
+}

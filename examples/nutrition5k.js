@@ -7,7 +7,7 @@ window.NUTRICUE_CASES.nutrition5k = [
       "zh": "芝士披萨配凯撒沙拉",
       "en": "Cheese pizza with Caesar salad"
     },
-    "image": "assets/examples/nutrition5k.webp",
+    "image": "assets/examples/pizza.webp",
     "model": "Qwen3.5-27B (GPTQ INT4)",
     "source": {
       "zh": "Nutrition5k 官方测试集 · 餐食 1566851584。参考值来自该餐的重量和营养标注。",
@@ -16,123 +16,123 @@ window.NUTRICUE_CASES.nutrition5k = [
     "metrics": {
       "mass": [
         222.0,
-        280,
-        210.0
+        280.0,
+        214.9
       ],
       "energy": [
-        286.294983,
-        520,
-        360.2926225604969
+        286.3,
+        520.0,
+        333.7
       ],
       "protein": [
-        13.904001,
-        22,
-        14.756254196784608
+        13.9,
+        22.0,
+        14.8
       ],
       "fat": [
-        10.867,
-        28,
-        20.250770349807976
+        10.9,
+        28.0,
+        13.9
       ],
       "carb": [
-        34.366001,
-        45,
-        29.834437048439252
+        34.4,
+        45.0,
+        32.2
       ]
     },
     "note": {
-      "zh": "这份餐食的能量参考值为 286.3 kcal。直接预测为 520.0 kcal，NutriCue 为 360.3 kcal。蛋白质估计也从 22.0 g 调整为 14.8 g，更接近参考值 13.9 g。",
-      "en": "This meal has a reference energy value of 286.3 kcal. Direct prompting predicted 520.0 kcal and NutriCue predicted 360.3 kcal. The protein estimate also moved from 22.0 g to 14.8 g, closer to the 13.9 g reference."
+      "zh": "这份披萨配沙拉的能量参考值为 286.3 kcal。直接预测为 520.0 kcal，NutriCue 为 333.7 kcal，绝对误差从 233.7 降至 47.4 kcal。",
+      "en": "The pizza and salad had a reference energy of 286.3 kcal. NutriCue estimated 333.7 kcal, bringing the absolute error down from 233.7 to 47.4 kcal."
     }
   },
   {
     "dataset": "Nutrition5k",
-    "id": "dish_1562776497",
+    "id": "dish_1560444931",
     "title": {
-      "zh": "红薯配炒蛋",
-      "en": "Sweet potatoes with scrambled eggs"
+      "zh": "炒蛋配混合水果",
+      "en": "Scrambled eggs with mixed fruit"
     },
-    "image": "assets/examples/n5k-eggs.webp",
+    "image": "assets/examples/eggs.webp",
     "model": "Qwen3.5-27B (GPTQ INT4)",
     "source": {
-      "zh": "Nutrition5k 官方测试集 · 餐食 1562776497。参考值来自该餐的重量和营养标注。",
-      "en": "Official Nutrition5k test split · Meal 1562776497. Reference values are the dataset’s meal-level mass and nutrient annotations."
+      "zh": "Nutrition5k 官方测试集 · 餐食 1560444931。参考值来自该餐的重量和营养标注。",
+      "en": "Official Nutrition5k test split · Meal 1560444931. Reference values are the dataset’s meal-level mass and nutrient annotations."
     },
     "metrics": {
       "mass": [
-        292.0,
-        250,
-        280.0
+        200.0,
+        250.0,
+        210.4
       ],
       "energy": [
-        291.832458,
-        420,
-        386.41796503278255
+        112.7,
+        180.0,
+        167.4
       ],
       "protein": [
-        11.634132,
-        18,
-        17.032019110142755
+        4.3,
+        12.0,
+        9.2
       ],
       "fat": [
-        13.205418,
-        22,
-        16.041568336451135
+        4.0,
+        6.0,
+        5.8
       ],
       "carb": [
-        32.771591,
-        35,
-        31.680204865414414
+        16.5,
+        24.0,
+        17.5
       ]
     },
     "note": {
-      "zh": "这盘红薯、炒蛋和抱子甘蓝实重 292 g。NutriCue 将重量估计从 250 g 调整为 280 g，脂肪估计从 22.0 g 调整为 16.0 g，更接近 13.2 g 的参考值。",
-      "en": "The sweet potatoes, scrambled eggs and Brussels sprouts weighed 292 g. NutriCue estimated 280 g, compared with 250 g from direct prompting. Its fat estimate of 16.0 g was also closer to the 13.2 g reference than the direct estimate of 22.0 g."
+      "zh": "这份炒蛋和水果共重 200.0 g。直接预测为 250.0 g，NutriCue 为 210.4 g。两种方法都高估了蛋白质含量。",
+      "en": "The eggs and fruit weighed 200.0 g. Direct prompting estimated 250.0 g and NutriCue estimated 210.4 g. Both methods overestimated protein."
     }
   },
   {
     "dataset": "Nutrition5k",
-    "id": "dish_1567007783",
+    "id": "dish_1564773976",
     "title": {
-      "zh": "莓果甜瓜拼盘",
-      "en": "Berries and cantaloupe"
+      "zh": "鸡肉、三文鱼和菠萝",
+      "en": "Chicken, salmon and pineapple"
     },
-    "image": "assets/examples/n5k-fruit.webp",
+    "image": "assets/examples/chicken.webp",
     "model": "Qwen3.5-27B (GPTQ INT4)",
     "source": {
-      "zh": "Nutrition5k 官方测试集 · 餐食 1567007783。参考值来自该餐的重量和营养标注。",
-      "en": "Official Nutrition5k test split · Meal 1567007783. Reference values are the dataset’s meal-level mass and nutrient annotations."
+      "zh": "Nutrition5k 官方测试集 · 餐食 1564773976。参考值来自该餐的重量和营养标注。",
+      "en": "Official Nutrition5k test split · Meal 1564773976. Reference values are the dataset’s meal-level mass and nutrient annotations."
     },
     "metrics": {
       "mass": [
-        106.0,
-        150,
-        115.0
+        463.0,
+        320.0,
+        398.0
       ],
       "energy": [
-        50.0,
-        75,
-        58.0036439537964
+        516.1,
+        310.0,
+        456.8
       ],
       "protein": [
-        0.879,
-        1.5,
-        1.1504623523701436
+        52.7,
+        28.0,
+        40.6
       ],
       "fat": [
-        0.352,
-        0.5,
-        0.3005387869846769
+        22.1,
+        8.0,
+        23.5
       ],
       "carb": [
-        11.94,
-        18.0,
-        14.938215755357842
+        26.4,
+        24.0,
+        27.3
       ]
     },
     "note": {
-      "zh": "这份水果实重 106 g。直接预测为 150 g，NutriCue 为 115 g；能量估计也从 75.0 kcal 调整为 58.0 kcal，更接近 50.0 kcal 的参考值。",
-      "en": "This serving of fruit weighed 106 g. Direct prompting predicted 150 g and NutriCue predicted 115 g. The energy estimate moved from 75.0 to 58.0 kcal, closer to the 50.0 kcal reference."
+      "zh": "这份餐食的脂肪参考值为 22.1 g。直接预测仅为 8.0 g，NutriCue 为 23.5 g，距参考值 1.4 g。",
+      "en": "This meal contained 22.1 g of fat. Direct prompting estimated only 8.0 g, while NutriCue estimated 23.5 g, within 1.4 g of the reference."
     }
   }
 ];

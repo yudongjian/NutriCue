@@ -3,7 +3,7 @@
   const records = window.NUTRICUE_CASES;
   if (!host || !records) return;
   const groups = Object.fromEntries(Object.entries(records).map(([key,value]) => [key, Array.isArray(value) ? value : [value]]));
-  const datasets = ["nutrition5k", "omni8k", "acetada"].filter(key => groups[key]?.length);
+  const datasets = ["nutrition5k", "omni8k", "acetada", "metafood3d"].filter(key => groups[key]?.length);
   if (!datasets.length) return;
   const params = new URL(location.href).searchParams;
   let active = datasets.includes(params.get("meal")) ? params.get("meal") : datasets[0];
