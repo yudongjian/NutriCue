@@ -2,9 +2,10 @@
   const root = document.getElementById('paper-table');
   if (!root) return;
 
-  // Table 1. Keep the original picker labels and the manuscript's row order.
+  // Table 1 uses country codes in both the dataset picker and caption.
+  const countries = {Nutrition5k: 'US', OmniFood8K: 'CN', ACETADA: 'AU'};
   const datasets = Object.entries(window.benchmarks.main).map(([key, methods]) => ({
-    name: key === 'ACETADA' ? 'ACETADA (AU)' : key,
+    name: countries[key] ? `${key} (${countries[key]})` : key,
     rows: methods.map(([, scores]) => scores)
   }));
   const labels = {
