@@ -81,7 +81,7 @@ body {
 .abstract-layout h2 { font-size: clamp(1.4rem,1.8vw,1.75rem); }
 html:lang(zh) .abstract-layout h2, html:lang(zh) .section-heading h2 { letter-spacing: 0; }
 .abstract-body { max-width: none; margin: .8rem 0 0; }
-.abstract-body p { color: var(--body); font: 400 1.04rem/1.62 var(--research-sans); }
+.abstract-body p { color: var(--body); font: 400 1rem/1.62 var(--research-sans); }
 html:lang(zh) .abstract-body p { line-height: 1.72; }
 .abstract-body p+p { margin-top: .7rem; }
 .method-section .section-heading, .results-section .section-heading { margin-bottom: 1.3rem; }

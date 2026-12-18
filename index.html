@@ -77,25 +77,25 @@
       <div class="paper-resources"><a href="#framework"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="7" height="5" rx="1"/><rect x="14" y="9" width="8" height="6" rx="1"/><rect x="2" y="16" width="7" height="5" rx="1"/><path d="M9 6.5h2v12H9m2-6.5h3"/></g></svg><span data-zh="方法框架">Framework</span></a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.6"/><path d="M3 9h18M3 14h18M9 9v11"/></g></svg><span data-zh="主要结果">Main results</span></a><a href="#downstream"><span data-zh="下游健康任务">Health tasks</span></a><a href="#citation"><span data-zh="引用">Cite</span></a><a href="#contact"><span data-zh="联系作者">Contact</span></a></div>
     </div>
   </section>
+  <div class="paper-body">
+    <section id="abstract" class="paper-abstract" aria-labelledby="abstract-title">
+      <div class="wrap abstract-layout">
+        <h2 id="abstract-title"><span data-zh="摘要">Abstract</span></h2>
+        <div class="abstract-body">
+          <p data-zh="评估日常食物的营养含量是膳食监测与个性化健康管理的基础。近年来，多模态大语言模型在基于图像的膳食评估中展现出潜力，但准确估计食物营养含量仍是一项挑战。为此，我们提出 NutriCue，一种结合视觉线索与食物成分数据的免训练框架。我们提出历史引导的强化学习（HG-RL），根据整图和局部食物区域在相似餐食上的估重精度，融合两者的估计。给定估计重量后，我们通过直接预测、密度计算和食材级检索得到营养估计值。增益引导的复核（GGR）根据预期误差降幅，有选择地重新评估食材匹配结果。为利用不同估计误差之间的互补性，我们设计了互补性感知的历史引导融合（CA-HGF）。当所有估计都向同一方向偏离时，历史引导的营养密度校准（HNDC）可以修正这种共同偏差。NutriCue 在多个营养估计基准上超过了此前表现最佳的方法，并提升了多种开放权重和闭源模型的准确率。它还通过更准确的体重预测和个性化餐食推荐，为体重管理与健康饮食提供支持。">Assessing the nutritional content of everyday food provides a foundation for dietary monitoring and personalized health management. Multimodal large language models have recently shown promise in image-based dietary assessment, but accurately estimating the nutritional content of food remains challenging. To address this challenge, we introduce NutriCue, a training-free framework that combines visual cues with food composition data. We introduce History-Guided Reinforcement Learning (HG-RL) to combine mass estimates from the full image and a localized food region according to their accuracy on similar meals. Given the estimated mass, we derive nutrient estimates through direct prediction, density-based calculation, and ingredient-level retrieval. We further introduce Gain-Guided Review (GGR) to selectively reassess ingredient matches based on their expected error reduction. To exploit complementary errors among these estimates, we design Complementarity-Aware History-Guided Fusion (CA-HGF). Since all estimates may deviate in the same direction, we further introduce History-Guided Nutrient Density Calibration (HNDC) to correct such shared biases. NutriCue outperforms prior state-of-the-art methods on multiple nutrient estimation benchmarks and improves accuracy across a range of open- and closed-weight models. It also supports weight management and healthy eating through more accurate body weight forecasts and personalized meal recommendations.</p>
+        </div>
+      </div>
+    </section>
+  </div>
   <div class="figure-teaser">
     <figure class="paper-figure" id="framework">
-        <a class="framework-image-link" href="assets/framework-figure.pdf" data-framework target="_blank" rel="noopener">
-          <img id="framework-image" src="assets/framework.png" width="1548" height="688" alt="NutriCue estimates mass from two views, combines three nutrient estimates and calibrates them with similar meals." data-zh-alt="NutriCue 利用整图与局部视图估重，再融合三路营养估计，并参考相似餐食校准。" loading="lazy">
+        <a class="framework-image-link" href="assets/framework-figure.pdf?v=cb9e91cc" data-framework target="_blank" rel="noopener">
+          <img id="framework-image" src="assets/framework.png?v=3bb1020b" width="2520" height="1450" alt="NutriCue estimates mass from two views, combines three nutrient estimates and calibrates them with similar meals." data-zh-alt="NutriCue 利用整图与局部视图估重，再融合三路营养估计，并参考相似餐食校准。" loading="lazy">
         </a>
-        <figcaption><p><strong data-zh="图 2　NutriCue 总体框架。">Figure 2. Overview of NutriCue.</strong> <span data-zh="NutriCue 结合两种视觉上下文与记忆库中检索到的相似餐食估计整餐重量。给定估计重量后，模型通过三条互补路径估计营养含量。历史误差与复核结果进一步指导食材复核、分营养素融合和密度校准。">NutriCue estimates meal mass using dual visual contexts and similar meals retrieved from memory. The estimated mass guides three complementary nutrient estimation routes. Historical errors and review outcomes further guide ingredient review, nutrient-specific fusion, and density calibration.</span></p><a class="inline-link" data-framework href="assets/framework-figure.pdf" target="_blank" rel="noopener"><span data-zh="查看高清 PDF">View full-size PDF</span><svg aria-hidden="true"><use href="#external"/></svg></a></figcaption>
+        <figcaption><p><strong data-zh="图 2　NutriCue 总体框架。">Figure 2. Overview of NutriCue.</strong> <span data-zh="NutriCue 结合两种视觉上下文与记忆库中检索到的相似餐食估计整餐重量。给定估计重量后，模型通过三条互补路径估计营养含量。历史误差与复核结果进一步指导食材复核、分营养素融合和密度校准。">NutriCue estimates meal mass using dual visual contexts and similar meals retrieved from memory. The estimated mass guides three complementary nutrient estimation routes. Historical errors and review outcomes further guide ingredient review, nutrient-specific fusion, and density calibration.</span></p><a class="inline-link" data-framework href="assets/framework-figure.pdf?v=cb9e91cc" target="_blank" rel="noopener"><span data-zh="查看高清 PDF">View full-size PDF</span><svg aria-hidden="true"><use href="#external"/></svg></a></figcaption>
       </figure>
   </div>
   <div class="paper-body">
-  <section id="abstract" class="paper-abstract" aria-labelledby="abstract-title">
-    <div class="wrap abstract-layout">
-      <h2 id="abstract-title"><span data-zh="摘要">Abstract</span></h2>
-      <div class="abstract-body">
-        <p data-zh="评估日常食物的营养含量是膳食监测与个性化健康管理的基础。近年来，多模态大语言模型在基于图像的膳食评估中展现出潜力，但准确估计食物营养含量仍是一项挑战。为此，我们提出 NutriCue，一种结合视觉线索与食物成分数据的免训练框架。">Assessing the nutritional content of everyday food provides a foundation for dietary monitoring and personalized health management. Multimodal large language models have recently shown promise in image-based dietary assessment, but accurately estimating the nutritional content of food remains challenging. To address this challenge, we introduce NutriCue, a training-free framework that combines visual cues with food composition data.</p>
-        <p data-zh="我们提出历史引导的强化学习（HG-RL），根据整图和局部食物区域在相似餐食上的估重精度，融合两者的估计。给定估计重量后，我们通过直接预测、密度计算和食材级检索得到营养估计值。增益引导的复核（GGR）根据预期误差降幅，有选择地重新评估食材匹配结果。为利用不同估计误差之间的互补性，我们设计了互补性感知的历史引导融合（CA-HGF）。当所有估计都向同一方向偏离时，历史引导的营养密度校准（HNDC）可以修正这种共同偏差。">We introduce History-Guided Reinforcement Learning (HG-RL) to combine mass estimates from the full image and a localized food region according to their accuracy on similar meals. Given the estimated mass, we derive nutrient estimates through direct prediction, density-based calculation, and ingredient-level retrieval. We further introduce Gain-Guided Review (GGR) to selectively reassess ingredient matches based on their expected error reduction. To exploit complementary errors among these estimates, we design Complementarity-Aware History-Guided Fusion (CA-HGF). Since all estimates may deviate in the same direction, we further introduce History-Guided Nutrient Density Calibration (HNDC) to correct such shared biases.</p>
-        <p data-zh="NutriCue 在多个营养估计基准上超过了此前表现最佳的方法，并提升了多种开放权重和闭源模型的准确率。它还通过更准确的体重预测和个性化餐食推荐，为体重管理与健康饮食提供支持。">NutriCue outperforms prior state-of-the-art methods on multiple nutrient estimation benchmarks and improves accuracy across a range of open- and closed-weight models. It also supports weight management and healthy eating through more accurate body weight forecasts and personalized meal recommendations.</p>
-      </div>
-    </div>
-  </section>
   <section class="method-section" id="method" aria-labelledby="method-title">
     <div class="wrap">
       <div class="section-heading"><h2 id="method-title"><span data-zh="方法">Method</span></h2></div>
@@ -362,7 +362,7 @@
   </section>
   </div>
 </main>
-<footer class="wrap foot"><a class="wordmark" href="#home"><img class="brand-mark" src="mark.svg?v=meal" width="24" height="24" alt="">NutriCue</a><a class="inline-link" href="assets/framework-figure.pdf" data-framework download="NutriCue-framework.pdf"><span data-zh="下载方法图 ">Download the framework </span><span class="file-ext">PDF</span><svg aria-hidden="true"><use href="#down"/></svg></a></footer>
+<footer class="wrap foot"><a class="wordmark" href="#home"><img class="brand-mark" src="mark.svg?v=meal" width="24" height="24" alt="">NutriCue</a><a class="inline-link" href="assets/framework-figure.pdf?v=cb9e91cc" data-framework download="NutriCue-framework.pdf"><span data-zh="下载方法图 ">Download the framework </span><span class="file-ext">PDF</span><svg aria-hidden="true"><use href="#down"/></svg></a></footer>
 </div>
 </body>
 </html>
