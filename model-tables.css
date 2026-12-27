@@ -1,9 +1,6 @@
 #model-tables { min-width: 0; }
 #model-tables .mt-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .7rem 1.5rem; margin: 1.25rem 0; }
 #model-tables .paper-table-picker { margin: 0; }
-#model-tables .mt-toggle { display: inline-flex; align-items: center; gap: .45rem; color: var(--body); font-size: .88rem; line-height: 1.45; cursor: pointer; }
-#model-tables input { accent-color: #324d3c; width: 1rem; height: 1rem; margin: 0; }
-#model-tables input:focus-visible { outline: 2px solid #a24833; outline-offset: 2px; }
 #model-tables .paper-table-scroll table { min-width: 990px; }
 @media (min-width: 1000px) {
   #model-tables :where(th, td) { padding-inline: .29rem; }

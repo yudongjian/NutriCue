@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171c1a">
-  <meta name="description" content="Explore how NutriCue estimates food mass and nutrients from a single meal image, with photographed meals from Nutrition5k, OmniFood8K, ACETADA and MetaFood3D." data-zh-content="NutriCue 研究展示。通过真实餐例，探索冻结的多模态模型如何结合餐食图像、历史误差与食物成分记录，估计整餐的重量与营养。">
-  <title>NutriCue: Training-Free Agents for Nutrient Estimation to Support Dietary Health</title>
-  <meta name="citation_title" content="NutriCue: Training-Free Agents for Nutrient Estimation to Support Dietary Health">
+  <meta name="description" content="NutriCue is a training-free, memory-guided agent that estimates meal mass, energy and macronutrients from a single image using visual cues, similar meals and food composition data." data-zh-content="NutriCue 是一种无需训练、由记忆引导的智能体。它结合视觉线索、相似餐食的历史记录和食物成分数据，从单张餐图估计整餐重量、能量和宏量营养素含量。">
+  <title>NutriCue: A Training-Free Memory-Guided Agent for Image-Based Nutrition Estimation</title>
+  <meta name="citation_title" content="NutriCue: A Training-Free Memory-Guided Agent for Image-Based Nutrition Estimation">
   <meta name="citation_author" content="Dongjian Yu">
   <meta name="citation_author_institution" content="School of Computer Science, Sichuan University, Chengdu, China">
   <meta name="citation_author" content="Weiqing Min">
@@ -22,9 +22,9 @@
   <link rel="stylesheet" href="explorer.css">
   <link rel="stylesheet" href="results.css">
   <link rel="stylesheet" href="showcase.css">
-  <link rel="stylesheet" href="scholarly.css?v=88aff9f5">
-  <link rel="stylesheet" href="paper-table.css">
-  <link rel="stylesheet" href="model-tables.css">
+  <link rel="stylesheet" href="scholarly.css?v=86de102f">
+  <link rel="stylesheet" href="paper-table.css?v=5faa31c9">
+  <link rel="stylesheet" href="model-tables.css?v=04d69eef">
   <link rel="stylesheet" href="health-figures.css">
   <!-- Keep the existing two-row navigation until all English labels fit on one line. -->
   <style media='(min-width: 521px) and (max-width: 640px)'>
@@ -36,14 +36,14 @@
   <script src="examples/omni8k.js" defer></script>
   <script src="examples/acetada.js" defer></script>
   <script src="examples/metafood3d.js" defer></script>
-  <script src="benchmarks.js" defer></script>
+  <script src="benchmarks.js?v=3a3ba82e" defer></script>
   <script src="main.js" defer></script>
   <script src="gallery.js" defer></script>
   <script src="explorer.js" defer></script>
   <script src="health-figures.js" defer></script>
   <script src="results.js" defer></script>
   <script src="paper-table.js?v=504db2ee" defer></script>
-  <script src="model-tables.js" defer></script>
+  <script src="model-tables.js?v=cbaf5410" defer></script>
   <script src="publication.js" defer></script>
 </head>
 <body>
@@ -67,8 +67,8 @@
 <main id="main">
   <section class="hero wrap" id="home" aria-labelledby="hero-title">
     <div class="paper-masthead">
-      <h1 id="hero-title" lang="en"><span class="title-line">NutriCue: Training-Free Agents for Nutrient</span> <span class="title-line">Estimation to Support Dietary Health</span></h1>
-      <p class="paper-authors" lang="en"><a href="https://yudongjian.github.io/Dongjian-Yu/" target="_blank" rel="noopener">Dongjian Yu</a><sup>1</sup> · <a href="http://123.57.42.89/foodcomputing/weiqingmin/home.html" target="_blank" rel="noopener">Weiqing Min</a><sup>2,3</sup> · <a href="https://vipl.ict.ac.cn/homepage/jsqgrzy/index.html" target="_blank" rel="noopener">Shuqiang Jiang</a><sup>2,3</sup> · <a href="https://cs.scu.edu.cn/info/1291/18950.htm" target="_blank" rel="noopener">Yan Wang</a><sup>1</sup></p>
+      <h1 id="hero-title" lang="en"><span class="title-line">NutriCue: <span>A Training-Free</span> <span>Memory-Guided</span></span> <span class="title-line">Agent for <span>Image-Based</span> <span>Nutrition Estimation</span></span></h1>
+      <p class="paper-authors" lang="en"><a href="https://yudongjian.github.io/Dongjian-Yu/" target="_blank" rel="noopener">Dongjian Yu</a><sup>1</sup> · <a href="http://123.57.42.89/foodcomputing/weiqingmin/home.html" target="_blank" rel="noopener">Weiqing Min</a><sup>2,3</sup> · <a href="https://people.ucas.edu.cn/~sqjiang" target="_blank" rel="noopener">Shuqiang Jiang</a><sup>2,3</sup> · <a href="https://cs.scu.edu.cn/info/1291/18950.htm" target="_blank" rel="noopener">Yan Wang</a><sup>1</sup></p>
       <p class="paper-affiliation">
         <sup>1</sup> <span data-zh="四川大学计算机学院">School of Computer Science, Sichuan University, Chengdu, China</span><br>
         <sup>2</sup> <span data-zh="中国科学院计算技术研究所智能算法安全全国重点实验室">State Key Laboratory of AI Safety, Institute of Computing Technology, Chinese Academy of Sciences, Beijing, China</span><br>
@@ -82,17 +82,17 @@
       <div class="wrap abstract-layout">
         <h2 id="abstract-title"><span data-zh="摘要">Abstract</span></h2>
         <div class="abstract-body">
-          <p data-zh="评估日常食物的营养含量是膳食监测与个性化健康管理的基础。近年来，多模态大语言模型在基于图像的膳食评估中展现出潜力，但准确估计食物营养含量仍是一项挑战。为此，我们提出 NutriCue，一种结合视觉线索与食物成分数据的免训练框架。我们提出历史引导的强化学习（HG-RL），根据整图和局部食物区域在相似餐食上的估重精度，融合两者的估计。给定估计重量后，我们通过直接预测、密度计算和食材级检索得到营养估计值。增益引导的复核（GGR）根据预期误差降幅，有选择地重新评估食材匹配结果。为利用不同估计误差之间的互补性，我们设计了互补性感知的历史引导融合（CA-HGF）。当所有估计都向同一方向偏离时，历史引导的营养密度校准（HNDC）可以修正这种共同偏差。NutriCue 在多个营养估计基准上超过了此前表现最佳的方法，并提升了多种开放权重和闭源模型的准确率。它还通过更准确的体重预测和个性化餐食推荐，为体重管理与健康饮食提供支持。">Assessing the nutritional content of everyday food provides a foundation for dietary monitoring and personalized health management. Multimodal large language models have recently shown promise in image-based dietary assessment, but accurately estimating the nutritional content of food remains challenging. To address this challenge, we introduce NutriCue, a training-free framework that combines visual cues with food composition data. We introduce History-Guided Reinforcement Learning (HG-RL) to combine mass estimates from the full image and a localized food region according to their accuracy on similar meals. Given the estimated mass, we derive nutrient estimates through direct prediction, density-based calculation, and ingredient-level retrieval. We further introduce Gain-Guided Review (GGR) to selectively reassess ingredient matches based on their expected error reduction. To exploit complementary errors among these estimates, we design Complementarity-Aware History-Guided Fusion (CA-HGF). Since all estimates may deviate in the same direction, we further introduce History-Guided Nutrient Density Calibration (HNDC) to correct such shared biases. NutriCue outperforms prior state-of-the-art methods on multiple nutrient estimation benchmarks and improves accuracy across a range of open- and closed-weight models. It also supports weight management and healthy eating through more accurate body weight forecasts and personalized meal recommendations.</p>
+          <p data-zh="准确估计营养摄入量有助于膳食监测与个性化健康管理。多模态大语言模型在基于图像的膳食评估中已展现出潜力，但仍难以准确估计整餐重量和营养含量。为此，我们提出 NutriCue，一种无需训练、由记忆引导的智能体，结合视觉线索与食物成分数据来提高营养估计的准确性。我们从三个来源估计整餐重量，分别是完整餐图、完整餐图与食物局部图的组合，以及相似餐食的实测重量。历史引导的强化学习（HG-RL）根据各策略以往的估计精度，自适应地融合这三项估计。给定整餐估重后，NutriCue 通过直接预测、基于营养密度的计算和食材级检索三条路径估计营养含量。我们提出增益引导的复核（GGR），依据预期的误差降幅，有选择地核验食材匹配结果。为利用不同估计之间的互补信息，我们提出互补性感知的历史引导融合（CA-HGF），通过最小化相似餐食上的正则化融合误差，为每种营养素分别确定权重。由于加权融合无法消除所有估计共有的偏差，我们进一步提出历史引导的营养密度校准（HNDC），利用历史营养密度和有符号残差修正这类偏差。NutriCue 在多个营养估计基准上的表现优于现有最佳方法，在体重预测和个性化膳食推荐等健康相关下游任务中也展现出应用潜力。">Accurate nutrient estimation supports dietary monitoring and personalized health management. Although multimodal large language models have recently shown promise in image-based dietary assessment, they still struggle to accurately estimate meal mass and nutrient content. To address this challenge, we propose NutriCue, a training-free, memory-guided agent that combines visual cues with food composition data to improve nutrition estimation. We estimate meal mass from the full image alone, the full image paired with a food crop, and the measured masses of similar meals. History-Guided Reinforcement Learning (HG-RL) adaptively combines these estimates based on each strategy’s historical accuracy. Given the estimated meal mass, NutriCue derives nutrient estimates through direct prediction, density-based calculation, and ingredient-level retrieval. We introduce Gain-Guided Review (GGR) to selectively verify ingredient matches based on their expected contribution to error reduction. To leverage the complementary information across these estimates, we propose Complementarity-Aware History-Guided Fusion (CA-HGF), which determines nutrient-specific weights by minimizing the regularized fusion error on similar meals. Since weighted fusion cannot eliminate biases shared by all estimates, we introduce History-Guided Nutrient Density Calibration (HNDC) to correct such biases using historical nutrient densities and signed residuals. NutriCue outperforms existing state-of-the-art methods on multiple nutrient estimation benchmarks. It also demonstrates promising performance on health-related downstream tasks, including body weight forecasting and personalized dietary recommendation.</p>
         </div>
       </div>
     </section>
   </div>
   <div class="figure-teaser">
     <figure class="paper-figure" id="framework">
-        <a class="framework-image-link" href="assets/framework-figure.pdf?v=cb9e91cc" data-framework target="_blank" rel="noopener">
-          <img id="framework-image" src="assets/framework.png?v=3bb1020b" width="2520" height="1450" alt="NutriCue estimates mass from two views, combines three nutrient estimates and calibrates them with similar meals." data-zh-alt="NutriCue 利用整图与局部视图估重，再融合三路营养估计，并参考相似餐食校准。" loading="lazy">
+        <a class="framework-image-link" href="assets/framework-figure.pdf?v=69258e67" data-framework target="_blank" rel="noopener">
+          <img id="framework-image" src="assets/framework.png?v=6b2f9d37" width="2520" height="1239" alt="NutriCue combines two visual mass estimates with measurements from similar meals. In this example, it estimates 102.5 g of food and calibrates the protein estimate from 2.35 g to 1.67 g." data-zh-alt="NutriCue 融合两次视觉估重和相似餐食的实测重量，估计示例餐食重 102.5 克，并将蛋白质估计值从 2.35 克校准为 1.67 克。" loading="lazy">
         </a>
-        <figcaption><p><strong data-zh="图 2　NutriCue 总体框架。">Figure 2. Overview of NutriCue.</strong> <span data-zh="NutriCue 结合两种视觉上下文与记忆库中检索到的相似餐食估计整餐重量。给定估计重量后，模型通过三条互补路径估计营养含量。历史误差与复核结果进一步指导食材复核、分营养素融合和密度校准。">NutriCue estimates meal mass using dual visual contexts and similar meals retrieved from memory. The estimated mass guides three complementary nutrient estimation routes. Historical errors and review outcomes further guide ingredient review, nutrient-specific fusion, and density calibration.</span></p><a class="inline-link" data-framework href="assets/framework-figure.pdf?v=cb9e91cc" target="_blank" rel="noopener"><span data-zh="查看高清 PDF">View full-size PDF</span><svg aria-hidden="true"><use href="#external"/></svg></a></figcaption>
+        <figcaption><p><strong data-zh="图 2　NutriCue 总体框架。">Figure 2. Overview of the NutriCue framework.</strong> <span data-zh="NutriCue 结合两种视觉上下文与记忆库中检索到的相似餐食估计整餐重量。给定估计重量后，模型通过三条互补路径估计营养含量。历史误差与复核结果进一步指导食材复核、分营养素融合和密度校准。">NutriCue estimates meal mass using dual visual contexts and similar meals retrieved from memory. The estimated mass guides three complementary nutrient estimation routes. Historical errors and review outcomes further guide ingredient review, nutrient-specific fusion, and density calibration.</span></p><a class="inline-link" data-framework href="assets/framework-figure.pdf?v=69258e67" target="_blank" rel="noopener"><span data-zh="查看高清 PDF">View full-size PDF</span><svg aria-hidden="true"><use href="#external"/></svg></a></figcaption>
       </figure>
   </div>
   <div class="paper-body">
@@ -103,20 +103,32 @@
       <div class="method-steps">
         <article>
           <svg class="mechanism" viewBox="0 0 120 53" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="6" width="57" height="38" rx="5"/><ellipse cx="31" cy="26" rx="18" ry="10"/><path d="M25 20h-4v4m18-4h4v4m-22 5v4h4m18-4v4h-4" stroke="#b14c32"/><path d="M61 24h14m-5-4 5 4-5 4"/><rect x="81" y="11" width="30" height="28" rx="4"/><path d="m87 29 6-7 4 3 5-6 4 5" stroke="#b14c32"/></g></svg>
-          <p class="module-name">DCME · HG-RL</p><h3><span data-zh="整图与局部估重">Estimate mass from two views</span></h3>
-          <p><span data-zh="冻结的模型先看整图，再结合食物特写估重。DCME 用相似餐食的历史误差校正两次估重。HG-RL 将它们与相似餐食的实测重量中位数加权融合。">The frozen model estimates mass from the full image and again with a crop. DCME corrects both estimates for past errors on similar meals. HG-RL combines them with the median measured mass of those meals.</span></p>
+          <p class="module-name">DCME · HG-RL</p><h3><span data-zh="融合三种重量估计">Combine three mass estimates</span></h3>
+          <p><span data-zh="模型先根据整图估重，再结合局部图估重。DCME 用 24 份相似餐食上的历史误差修正两次估计。HG-RL 根据历史精度，将这两项估计与相似餐食的实测重量中位数加权融合。">DCME estimates mass from the full image and again with a food crop. It corrects both estimates using past errors on 24 similar meals. HG-RL combines them with the median measured mass of those meals, giving more weight to historically accurate estimates.</span></p>
         </article>
         <article>
           <svg class="mechanism" viewBox="0 0 120 53" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h54M5 26h54M5 40h54"/><circle cx="43" cy="12" r="4.7" fill="#e6eee5"/><circle cx="19" cy="26" r="4.7" fill="#e6eee5"/><circle cx="34" cy="40" r="4.7" fill="#e6eee5"/><path d="M67 12c11 0 12 14 24 14M67 26h24M67 40c11 0 12-14 24-14"/><circle cx="99" cy="26" r="8" stroke="#b14c32"/><circle cx="99" cy="26" r="2" fill="#b14c32" stroke="none"/></g></svg>
-          <p class="module-name">CA-HGF · GGR</p><h3><span data-zh="融合营养估计并复核食材">Fuse estimates and review matches</span></h3>
-          <p><span data-zh="直接预测、密度计算与食材检索可能产生方向相反的误差。CA-HGF 据此为每种营养素单独分配权重。GGR 保持权重不变，优先复核预期能最大程度降低整餐误差的食材匹配。">Direct prediction, density calculation and ingredient retrieval can err in opposite directions. CA-HGF uses these complementary errors to weight the estimates for each nutrient. GGR holds the weights fixed and reviews the eligible ingredient match with the largest expected gain.</span></p>
+          <p class="module-name">CA-HGF · GGR</p><h3><span data-zh="融合营养估计并复核食材">Fuse and review estimates</span></h3>
+          <p><span data-zh="直接预测、密度计算和食材检索的误差有时会相互抵消。CA-HGF 根据这三条路径在相似餐食上的误差，为每种营养素确定融合权重。GGR 保持权重不变，复核预期误差降幅最大的食材匹配。">CA-HGF weights direct prediction, density calculation and ingredient retrieval for each nutrient based on how their errors offset one another on similar meals. GGR then reviews the eligible ingredient match with the largest expected error reduction, keeping the weights fixed.</span></p>
         </article>
         <article>
           <svg class="mechanism" viewBox="0 0 120 53" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11V7h49m-43 8v-4h49"/><rect x="24" y="15" width="48" height="28" rx="3"/><path d="M31 23h20m-20 7h13m-13 7h18"/><circle cx="74" cy="24" r="12" fill="#eef1e5"/><path d="m82.5 33 11 11" stroke-width="3"/><path d="m69 24 3 3 6-7" stroke="#b14c32"/></g></svg>
           <p class="module-name">HNDC</p><h3><span data-zh="校正共同偏差">Correct shared bias</span></h3>
-          <p><span data-zh="当三条路径都高估或都低估时，仅靠加权可能无法覆盖真实值。HNDC 利用相似餐食的营养密度和每克有符号残差校正融合结果，同时保持估计重量不变。">When all three routes err in the same direction, the reference value can lie outside their range. HNDC combines historical nutrient densities with signed errors per gram to correct the fused estimates while keeping meal mass fixed.</span></p>
+          <p><span data-zh="当三条路径都高估或都低估时，加权平均仍会偏离真实值。HNDC 分别根据历史营养密度和每克有符号残差得到两项估计，取两者的均值作为校准结果，整餐估重保持不变。">If all three estimates are too high or too low, their weighted average misses the true value. HNDC averages a density-based reference and a prediction corrected using historical signed residuals per gram. The estimated meal mass stays fixed.</span></p>
         </article>
       </div>
+      <details id="figure-1" class="score-details">
+        <summary><span data-zh="图 1　高估餐食重量如何影响营养估计">Figure 1. How overestimating meal mass affects nutrient estimates</span></summary>
+        <figure class="paper-figure">
+          <a class="framework-image-link" href="assets/mass-overestimation.pdf?v=81b1a149" target="_blank" rel="noopener">
+            <img src="assets/mass-overestimation.png?v=79d66f83" alt="With nutrient densities fixed, mean nutrient pMAE rises from 37.22% at the measured mass to 107.40% at twice that mass and 204.68% at three times that mass. The diagram below illustrates how NutriCue estimates mass and nutrients." data-zh-alt="当营养密度固定时，按实测重量计算的平均营养 pMAE 为 37.22%，重量估为两倍时升至 107.40%，三倍时升至 204.68%。下图展示 NutriCue 如何估计重量与营养含量。" width="1590" height="1560" loading="lazy">
+          </a>
+          <figcaption>
+            <p><strong data-zh="图 1　餐食重量高估的影响与 NutriCue 概览。">Figure 1. Effect of meal mass overestimation and overview of NutriCue.</strong> <span data-zh="（a）营养密度不变时，餐食重量高估得越多，营养估计误差越大。（b）NutriCue 根据相似餐食上的历史误差，为整餐重量和营养含量的各项候选估计分配权重。">(a) With nutrient densities held fixed, nutrient estimation errors increase as meal mass is increasingly overestimated. (b) NutriCue uses historical errors on similar meals to weight candidate estimates of meal mass and nutrient content.</span></p>
+            <a class="inline-link" href="assets/mass-overestimation.pdf?v=81b1a149" target="_blank" rel="noopener"><span data-zh="查看高清 PDF">View full-size PDF</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          </figcaption>
+        </figure>
+      </details>
     </div>
   </section>
   <section class="results-section" id="results" aria-labelledby="results-title">
@@ -128,7 +140,7 @@
   <section id="meals" class="dataset-gallery" aria-labelledby="meals-title">
     <div class="wrap">
       <div class="section-heading"><div><h2 id="meals-title"><span data-zh="预测示例">Prediction examples</span></h2></div></div>
-      <p class="section-intro gallery-intro"><span data-zh="从四个测试集各选三份餐食。在这十二个案例中，与同一骨干模型的直接预测相比，NutriCue 对重量、能量、蛋白质、脂肪和碳水化合物的估计均更接近参考值。">We selected three meals from each of the four test sets in which NutriCue reduced the absolute error for all five targets compared with direct prompting on the same backbone. Select a meal to compare its predictions with the reference values.</span> <a class="gallery-results-link" data-meal-results href="#aggregate-results"><span data-zh="查看测试集平均结果">View test-set averages</span></a></p>
+      <p class="section-intro gallery-intro"><span data-zh="图 3 展示了从四个测试集各选出的三份餐食。在这十二个案例中，与同一骨干模型的直接预测相比，NutriCue 对重量、能量、蛋白质、脂肪和碳水化合物的估计均更接近参考值。">Figure 3 shows three meals from each test set. In these twelve examples, NutriCue reduced the absolute error for all five targets compared with direct prompting on the same backbone. Select a meal to compare its predictions with the reference values.</span> <a class="gallery-results-link" data-meal-results href="#aggregate-results"><span data-zh="查看测试集平均结果">View test-set averages</span></a></p>
       <div id="meal-gallery"></div>
       <noscript>Enable JavaScript to compare the original photos and predictions. / 请启用 JavaScript 查看四个数据集的原始照片和预测对照。</noscript>
     </div>
@@ -149,7 +161,7 @@
       <div id="table-6">
         <div class="paper-table-caption" id="table-6-caption">
           <b data-zh="表 6">Table 6</b>
-          <span data-zh="基于 Qwen3.5-9B 的零样本餐食估计。粗体标出三种不使用标注餐食记忆的方法中最低的五项平均 pMAE。">Zero-shot meal estimation with Qwen3.5-9B. Bold indicates the lowest five-target mean pMAE among the three methods that use no labeled meal memory.</span>
+          <span data-zh="使用 Qwen3.5-9B 零样本估计餐食重量和营养含量。粗体标出三种不使用标注餐食记忆的方法中最低的五项平均 pMAE。">Zero-shot evaluation of mass and nutrient estimation with Qwen3.5-9B. Bold indicates the lowest five-target mean pMAE among the three methods that use no labeled meal memory.</span>
         </div>
         <p class="paper-table-hint" data-zh="左右滑动查看全部指标 →">Scroll horizontally to see all metrics →</p>
         <div class="paper-table-scroll" role="region" tabindex="0" aria-labelledby="table-6-caption">
@@ -272,6 +284,30 @@
           </table>
         </div>
       </div>
+      <div id="table-8">
+        <div class="paper-table-caption" id="table-8-caption">
+          <b data-zh="表 8">Table 8</b>
+          <span data-zh="融合策略和密度校准对 Qwen3.5-9B 营养估计的影响。">Effects of fusion strategy and density calibration on nutrient estimation with Qwen3.5-9B.</span>
+        </div>
+        <div class="paper-table-scroll">
+          <table aria-labelledby="table-8-caption">
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2" data-zh="融合策略">Fusion strategy</th>
+                <th scope="colgroup" colspan="2" data-zh="五项平均 pMAE（%）↓">Five-target mean pMAE (%)&nbsp;↓</th>
+              </tr>
+              <tr><th scope="col">Nutrition5k</th><th scope="col">OmniFood8K</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" data-zh="等权融合">Uniform fusion</th><td>36.61</td><td>45.91</td></tr>
+              <tr><th scope="row" data-zh="仅用 VLM 先验">VLM prior only</th><td>38.15</td><td>47.52</td></tr>
+              <tr><th scope="row">HG-RL</th><td>35.81</td><td>39.42</td></tr>
+              <tr><th scope="row">CA-HGF</th><td>34.98</td><td>39.57</td></tr>
+              <tr class="paper-table-ours"><th scope="row" data-zh="CA-HGF + HNDC（本文方法）">CA-HGF + HNDC (Ours)</th><td><strong>33.96</strong></td><td><strong>33.70</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
   <section class="case-section wrap" id="case" aria-labelledby="case-title">
@@ -311,7 +347,7 @@
           </table>
         </div>
       </div>
-      <figcaption><strong data-zh="图 4">Figure 4.</strong> <span data-zh="NutriCue 对 OmniFood8K 第 254 份测试餐的估计。编号 1–5 标出图中可见的食材，+ 表示推断出的烹调油。表中各食材的数值由整餐预测结果分配得到。">NutriCue estimates for OmniFood8K meal 254. Numbers 1–5 identify visible foods. The plus sign (+) marks inferred cooking oil. The table shows how the final meal estimate is allocated across ingredients.</span></figcaption>
+      <figcaption><strong data-zh="图 4">Figure 4.</strong> <span data-zh="NutriCue 对 OmniFood8K 第 254 份测试餐的估计。编号 1–5 标出图中可见的食材，+ 表示推断出的烹调油。表中各食材的数值由整餐预测结果分配得到。整餐重量与能量的绝对误差分别为 2.8 克和 10.1 千卡。">NutriCue estimates for OmniFood8K meal 254. Numbers 1–5 identify visible foods. The plus sign (+) marks inferred cooking oil. The table shows how the final meal estimate is allocated across ingredients. The absolute errors for the meal are 2.8 g for mass and 10.1 kcal for energy.</span></figcaption>
     </figure>
     <p class="section-intro"><span data-zh="切换营养指标，比较复核花椰菜匹配前后的融合结果。HNDC 再对融合结果进行校准。">Switch nutrients to compare the fused estimates before and after reviewing the cauliflower match. HNDC then calibrates the result.</span></p>
     <div class="case-layout">
@@ -340,10 +376,10 @@
       <div>
         <div class="section-heading"><h2 id="citation-title"><span data-zh="引用本工作">Cite this work</span></h2></div>
         <div class="citation-box">
-          <div class="citation-tools"><strong>BibTeX</strong><div><button type="button" id="copy-citation"><span data-zh="复制">Copy</span></button><a href="nutricue.bib" download><span data-zh="下载 .bib">Download .bib</span></a></div></div>
+          <div class="citation-tools"><strong>BibTeX</strong><div><button type="button" id="copy-citation"><span data-zh="复制">Copy</span></button><a href="nutricue.bib?v=8a0b672a" download="nutricue.bib"><span data-zh="下载 .bib">Download .bib</span></a></div></div>
           <pre><code id="bibtex-entry">@misc{yu2026nutricue,
   author = {Yu, Dongjian and Min, Weiqing and Jiang, Shuqiang and Wang, Yan},
-  title  = {{NutriCue}: Training-Free Agents for Nutrient Estimation to Support Dietary Health},
+  title  = {{NutriCue}: A Training-Free Memory-Guided Agent for Image-Based Nutrition Estimation},
   year   = {2026},
   url    = {https://yudongjian.github.io/NutriCue/}
 }</code></pre>
@@ -362,7 +398,7 @@
   </section>
   </div>
 </main>
-<footer class="wrap foot"><a class="wordmark" href="#home"><img class="brand-mark" src="mark.svg?v=meal" width="24" height="24" alt="">NutriCue</a><a class="inline-link" href="assets/framework-figure.pdf?v=cb9e91cc" data-framework download="NutriCue-framework.pdf"><span data-zh="下载方法图 ">Download the framework </span><span class="file-ext">PDF</span><svg aria-hidden="true"><use href="#down"/></svg></a></footer>
+<footer class="wrap foot"><a class="wordmark" href="#home"><img class="brand-mark" src="mark.svg?v=meal" width="24" height="24" alt="">NutriCue</a><a class="inline-link" href="assets/framework-figure.pdf?v=69258e67" data-framework download="NutriCue-framework.pdf"><span data-zh="下载方法图 ">Download the framework </span><span class="file-ext">PDF</span><svg aria-hidden="true"><use href="#down"/></svg></a></footer>
 </div>
 </body>
 </html>

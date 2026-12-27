@@ -34,9 +34,9 @@
   .paper-table-picker button { padding-inline: .64rem; }
 }
 
-/* Zero-shot and ablation studies (Tables 6 and 7). */
-#ablation #table-7 { margin-top: 2rem; }
-#ablation thead tr:last-child th { text-align: right; }
+/* Zero-shot and ablation studies (Tables 6–8). */
+#table-7, #table-8 { margin-top: 2rem; }
+:is(#table-6, #table-7) thead tr:last-child th { text-align: right; }
 #table-6 .dataset th { position: static; font-style: italic; }
 #table-6 .dataset span { position: sticky; left: .49rem; }
 #table-6 tbody tr:nth-child(3) th { padding-left: 1.25rem; }
@@ -51,4 +51,14 @@
 @media (max-width: 520px) {
   #table-6 tbody tr:nth-child(3) th { padding-left: .7rem; }
   #table-6 tbody tr:nth-child(4) th { padding-left: 1rem; }
+}
+
+#table-8 table { min-width: 0; table-layout: fixed; }
+#table-8 th, #table-8 td { position: static; min-width: 0; max-width: none; white-space: normal; }
+#table-8 th[rowspan] { width: 42%; }
+#table-8 thead th:not([rowspan]), #table-8 td { text-align: center; text-wrap: balance; }
+#table-8 .paper-table-ours > * { border-top: 1px solid #53665b; }
+@media (max-width: 430px) {
+  #table-8 th[rowspan] { width: 38%; }
+  #table-8 th, #table-8 td { padding-inline: .16rem; font-size: clamp(.73rem, 3.24vw, .87rem); }
 }
