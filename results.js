@@ -36,7 +36,7 @@
     {
       id: 'fam', label: ['膳食推荐', 'Meal recommendations'], title: ['营养估计与个性化餐食推荐', 'Nutrient estimation and meal recommendations'],
       note: ['选取 FAM-Bench 任务 1 中图示分量与食谱标注相符的 115 张餐图，对应 119 道推荐题。Qwen3.5-9B 根据餐图、菜名、营养估计和个人健康状况判断餐食是否合适。两种方法均未使用历史餐食记忆。营养 pMAE 取能量、蛋白质、脂肪和碳水化合物四项的均值。',
-        'The FAM-Bench Task 1 subset covers 115 images with portions consistent with the recipes and 119 recommendation questions. Qwen3.5-9B assessed each dish using its image, name, estimated nutrients and the individual’s health condition. Neither method used historical meal memory. Nutrient pMAE averages energy, protein, fat and carbohydrate errors.'],
+        'The FAM-Bench Task 1 subset covers 115 images with portions consistent with the recipes and 119 recommendation questions. Qwen3.5-9B used each dish’s image, name and estimated nutrients to judge whether it suited the individual’s health condition. Neither method used historical meal memory. Nutrient pMAE averages energy, protein, fat and carbohydrate errors.'],
       direction: ['↓ 越低越好，↑ 越高越好', '↓ Lower is better · ↑ Higher is better'], group: ['评估指标', 'Metric'], baseline: ['直接估计', 'Direct'],
       unit: '%', decimals: 2, max: 100,
       rows: [

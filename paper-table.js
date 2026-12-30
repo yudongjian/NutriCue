@@ -14,7 +14,7 @@
       method: '方法', targets: ['能量','重量','脂肪','碳水化合物','蛋白质'], average: '五项平均',
       methods: ['直接提示','自一致性直接预测','结构化分解（无知识库）','RAG 加权前 K 项','RAG + 视觉语言模型选择','DietAI24','Open-KNEAD','NutriCue'],
       hint: '左右滑动查看全部指标', missing: '未报告',
-      metric: 'MAE 为平均绝对误差。最后一列为五项指标 pMAE 的算术平均。各列数值越低越好，粗体为该列最低值。',
+      metric: 'MAE 为平均绝对误差。pMAE 为 MAE 除以该指标的真实值均值，以百分比表示。最后一列为五项指标 pMAE 的算术平均。各列数值越低越好，粗体为该列最低值。',
       origin: 'DietAI24 的结果引自原文，其余方法均以 Gemma 4 26B-A4B-it 为骨干模型。',
       full: '采用数据集官方的训练集与测试集划分。', subset: 'ACETADA 按参与者划分，参考集含 639 份餐食，测试集含 161 份餐食。'
     },
@@ -23,7 +23,7 @@
       method: 'Method', targets: ['Energy','Mass','Fat','Carbohydrate','Protein'], average: 'Five-target mean',
       methods: ['Direct prompting','Self-consistency direct','Structured decomposition (no KB)','RAG, weighted top-K','RAG + VLM pick','DietAI24','Open-KNEAD','NutriCue'],
       hint: 'Scroll horizontally to see all metrics', missing: 'Not reported',
-      metric: 'MAE denotes mean absolute error. The final column averages pMAE across all five targets. Lower is better. Bold marks the lowest value in each column.',
+      metric: 'MAE denotes mean absolute error. For each target, pMAE is the MAE divided by the mean ground-truth value, expressed as a percentage. The final column averages pMAE across all five targets. Lower is better. Bold marks the lowest value in each column.',
       origin: 'DietAI24 scores come from the original study. All other methods use Gemma 4 26B-A4B-it.',
       full: 'We use the official train/test split.', subset: 'The participant-level split for ACETADA includes 639 reference meals and 161 test meals.'
     }

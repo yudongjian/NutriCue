@@ -18,8 +18,8 @@
       measure: ['营养 pMAE（%）↓ 越低越好，准确率（%）↑ 越高越好', 'pMAE (%) ↓ Lower is better · Accuracy (%) ↑ Higher is better'],
       axis: ['评估指标', 'Evaluation metric'],
       note: [
-        '与直接估计相比，NutriCue 将四项营养指标的平均 pMAE 降低了 4.26 个百分点，餐食推荐准确率提高了 4.20 个百分点。',
-        'Compared with direct estimation, NutriCue reduced mean pMAE across four nutrient targets by 4.26 percentage points and raised recommendation accuracy by 4.20 percentage points.'
+        '与直接估计相比，NutriCue 将四项营养指标的平均 pMAE 降低了 4.26 个百分点。模型根据个人健康状况判断餐食是否合适，准确率提高了 4.20 个百分点。',
+        'Compared with direct estimation, NutriCue reduced mean pMAE across four nutrients by 4.26 percentage points. Accuracy in judging whether a meal suited a person’s health condition rose by 4.20 percentage points.'
       ],
       ticks: 5,
       limit: 100

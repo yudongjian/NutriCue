@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please use the following citation when referring to NutriCue."
-title: "NutriCue: A Training-Free Memory-Guided Agent for Image-Based Nutrition Estimation"
+title: "NutriCue: A Training-Free, Memory-Guided Agent for Single-Image Nutrition Estimation"
 authors:
   - family-names: Yu
     given-names: Dongjian
@@ -8,12 +8,14 @@ authors:
     given-names: Weiqing
   - family-names: Jiang
     given-names: Shuqiang
+  - family-names: Lian
+    given-names: Chunfeng
   - family-names: Wang
     given-names: Yan
 url: "https://yudongjian.github.io/NutriCue/"
 preferred-citation:
   type: generic
-  title: "NutriCue: A Training-Free Memory-Guided Agent for Image-Based Nutrition Estimation"
+  title: "NutriCue: A Training-Free, Memory-Guided Agent for Single-Image Nutrition Estimation"
   authors:
     - family-names: Yu
       given-names: Dongjian
@@ -21,6 +23,8 @@ preferred-citation:
       given-names: Weiqing
     - family-names: Jiang
       given-names: Shuqiang
+    - family-names: Lian
+      given-names: Chunfeng
     - family-names: Wang
       given-names: Yan
   url: "https://yudongjian.github.io/NutriCue/"

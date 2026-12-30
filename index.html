@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171c1a">
-  <meta name="description" content="NutriCue is a training-free, memory-guided agent that estimates meal mass, energy and macronutrients from a single image using visual cues, similar meals and food composition data." data-zh-content="NutriCue 是一种无需训练、由记忆引导的智能体。它结合视觉线索、相似餐食的历史记录和食物成分数据，从单张餐图估计整餐重量、能量和宏量营养素含量。">
-  <title>NutriCue: A Training-Free Memory-Guided Agent for Image-Based Nutrition Estimation</title>
-  <meta name="citation_title" content="NutriCue: A Training-Free Memory-Guided Agent for Image-Based Nutrition Estimation">
+  <meta name="description" content="NutriCue is a training-free, memory-guided agent that estimates meal mass, energy and macronutrients from a single image using a frozen multimodal large language model and a fixed memory of annotated meals." data-zh-content="NutriCue 是一种无需训练、由记忆引导的智能体。它利用参数冻结的多模态大语言模型和由已标注餐食构成的固定记忆库，从单张餐图估计整餐重量、能量和宏量营养素含量。">
+  <title>NutriCue: A Training-Free, Memory-Guided Agent for Single-Image Nutrition Estimation</title>
+  <meta name="citation_title" content="NutriCue: A Training-Free, Memory-Guided Agent for Single-Image Nutrition Estimation">
   <meta name="citation_author" content="Dongjian Yu">
   <meta name="citation_author_institution" content="School of Computer Science, Sichuan University, Chengdu, China">
   <meta name="citation_author" content="Weiqing Min">
@@ -15,14 +15,18 @@
   <meta name="citation_author" content="Shuqiang Jiang">
   <meta name="citation_author_institution" content="State Key Laboratory of AI Safety, Institute of Computing Technology, Chinese Academy of Sciences, Beijing, China">
   <meta name="citation_author_institution" content="University of Chinese Academy of Sciences, Beijing, China">
+  <meta name="citation_author" content="Chunfeng Lian">
+  <meta name="citation_author_institution" content="School of Mathematics and Statistics, Xi’an Jiaotong University, Xi’an, China">
+  <meta name="citation_author_email" content="chunfeng.lian@xjtu.edu.cn">
   <meta name="citation_author" content="Yan Wang">
+  <meta name="citation_author_email" content="wangyanscu@hotmail.com">
   <meta name="citation_author_institution" content="School of Computer Science, Sichuan University, Chengdu, China">
   <link rel="icon" href="mark.svg?v=meal" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="explorer.css">
   <link rel="stylesheet" href="results.css">
   <link rel="stylesheet" href="showcase.css">
-  <link rel="stylesheet" href="scholarly.css?v=86de102f">
+  <link rel="stylesheet" href="scholarly.css?v=630599b4">
   <link rel="stylesheet" href="paper-table.css?v=5faa31c9">
   <link rel="stylesheet" href="model-tables.css?v=04d69eef">
   <link rel="stylesheet" href="health-figures.css">
@@ -40,9 +44,9 @@
   <script src="main.js" defer></script>
   <script src="gallery.js" defer></script>
   <script src="explorer.js" defer></script>
-  <script src="health-figures.js" defer></script>
-  <script src="results.js" defer></script>
-  <script src="paper-table.js?v=504db2ee" defer></script>
+  <script src="health-figures.js?v=21ea1ed2" defer></script>
+  <script src="results.js?v=5de3feed" defer></script>
+  <script src="paper-table.js?v=ac20a0f5" defer></script>
   <script src="model-tables.js?v=cbaf5410" defer></script>
   <script src="publication.js" defer></script>
 </head>
@@ -67,13 +71,23 @@
 <main id="main">
   <section class="hero wrap" id="home" aria-labelledby="hero-title">
     <div class="paper-masthead">
-      <h1 id="hero-title" lang="en"><span class="title-line">NutriCue: <span>A Training-Free</span> <span>Memory-Guided</span></span> <span class="title-line">Agent for <span>Image-Based</span> <span>Nutrition Estimation</span></span></h1>
-      <p class="paper-authors" lang="en"><a href="https://yudongjian.github.io/Dongjian-Yu/" target="_blank" rel="noopener">Dongjian Yu</a><sup>1</sup> · <a href="http://123.57.42.89/foodcomputing/weiqingmin/home.html" target="_blank" rel="noopener">Weiqing Min</a><sup>2,3</sup> · <a href="https://people.ucas.edu.cn/~sqjiang" target="_blank" rel="noopener">Shuqiang Jiang</a><sup>2,3</sup> · <a href="https://cs.scu.edu.cn/info/1291/18950.htm" target="_blank" rel="noopener">Yan Wang</a><sup>1</sup></p>
+      <h1 id="hero-title" lang="en"><span class="title-line">NutriCue: <span>A Training-Free,</span> <span>Memory-Guided</span></span> <span class="title-line">Agent for <span>Single-Image</span> <span>Nutrition Estimation</span></span></h1>
+      <p class="paper-authors" lang="en">
+        <span><a href="https://yudongjian.github.io/Dongjian-Yu/" target="_blank" rel="noopener">Dongjian Yu</a><sup>1</sup></span>
+        <span><a href="http://123.57.42.89/foodcomputing/weiqingmin/home.html" target="_blank" rel="noopener">Weiqing Min</a><sup>2,3</sup></span>
+        <span><a href="https://people.ucas.edu.cn/~sqjiang" target="_blank" rel="noopener">Shuqiang Jiang</a><sup>2,3</sup></span>
+        <span class="corresponding-pair">
+          <span><a href="https://faculty.xjtu.edu.cn/cflian/zh_CN/index.htm" target="_blank" rel="noopener">Chunfeng Lian</a><sup>4*</sup></span>
+          <span><a href="https://cs.scu.edu.cn/info/1291/18950.htm" target="_blank" rel="noopener">Yan Wang</a><sup>1*</sup></span>
+        </span>
+      </p>
       <p class="paper-affiliation">
         <sup>1</sup> <span data-zh="四川大学计算机学院">School of Computer Science, Sichuan University, Chengdu, China</span><br>
         <sup>2</sup> <span data-zh="中国科学院计算技术研究所智能算法安全全国重点实验室">State Key Laboratory of AI Safety, Institute of Computing Technology, Chinese Academy of Sciences, Beijing, China</span><br>
-        <sup>3</sup> <span data-zh="中国科学院大学">University of Chinese Academy of Sciences, Beijing, China</span>
+        <sup>3</sup> <span data-zh="中国科学院大学">University of Chinese Academy of Sciences, Beijing, China</span><br>
+        <sup>4</sup> <span data-zh="西安交通大学数学与统计学院">School of Mathematics and Statistics, Xi’an Jiaotong University, Xi’an, China</span>
       </p>
+      <p class="correspondence"><a href="#contact"><sup>*</sup> <span data-zh="通讯作者">Corresponding authors</span></a></p>
       <div class="paper-resources"><a href="#framework"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="7" height="5" rx="1"/><rect x="14" y="9" width="8" height="6" rx="1"/><rect x="2" y="16" width="7" height="5" rx="1"/><path d="M9 6.5h2v12H9m2-6.5h3"/></g></svg><span data-zh="方法框架">Framework</span></a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.6"/><path d="M3 9h18M3 14h18M9 9v11"/></g></svg><span data-zh="主要结果">Main results</span></a><a href="#downstream"><span data-zh="下游健康任务">Health tasks</span></a><a href="#citation"><span data-zh="引用">Cite</span></a><a href="#contact"><span data-zh="联系作者">Contact</span></a></div>
     </div>
   </section>
@@ -82,7 +96,7 @@
       <div class="wrap abstract-layout">
         <h2 id="abstract-title"><span data-zh="摘要">Abstract</span></h2>
         <div class="abstract-body">
-          <p data-zh="准确估计营养摄入量有助于膳食监测与个性化健康管理。多模态大语言模型在基于图像的膳食评估中已展现出潜力，但仍难以准确估计整餐重量和营养含量。为此，我们提出 NutriCue，一种无需训练、由记忆引导的智能体，结合视觉线索与食物成分数据来提高营养估计的准确性。我们从三个来源估计整餐重量，分别是完整餐图、完整餐图与食物局部图的组合，以及相似餐食的实测重量。历史引导的强化学习（HG-RL）根据各策略以往的估计精度，自适应地融合这三项估计。给定整餐估重后，NutriCue 通过直接预测、基于营养密度的计算和食材级检索三条路径估计营养含量。我们提出增益引导的复核（GGR），依据预期的误差降幅，有选择地核验食材匹配结果。为利用不同估计之间的互补信息，我们提出互补性感知的历史引导融合（CA-HGF），通过最小化相似餐食上的正则化融合误差，为每种营养素分别确定权重。由于加权融合无法消除所有估计共有的偏差，我们进一步提出历史引导的营养密度校准（HNDC），利用历史营养密度和有符号残差修正这类偏差。NutriCue 在多个营养估计基准上的表现优于现有最佳方法，在体重预测和个性化膳食推荐等健康相关下游任务中也展现出应用潜力。">Accurate nutrient estimation supports dietary monitoring and personalized health management. Although multimodal large language models have recently shown promise in image-based dietary assessment, they still struggle to accurately estimate meal mass and nutrient content. To address this challenge, we propose NutriCue, a training-free, memory-guided agent that combines visual cues with food composition data to improve nutrition estimation. We estimate meal mass from the full image alone, the full image paired with a food crop, and the measured masses of similar meals. History-Guided Reinforcement Learning (HG-RL) adaptively combines these estimates based on each strategy’s historical accuracy. Given the estimated meal mass, NutriCue derives nutrient estimates through direct prediction, density-based calculation, and ingredient-level retrieval. We introduce Gain-Guided Review (GGR) to selectively verify ingredient matches based on their expected contribution to error reduction. To leverage the complementary information across these estimates, we propose Complementarity-Aware History-Guided Fusion (CA-HGF), which determines nutrient-specific weights by minimizing the regularized fusion error on similar meals. Since weighted fusion cannot eliminate biases shared by all estimates, we introduce History-Guided Nutrient Density Calibration (HNDC) to correct such biases using historical nutrient densities and signed residuals. NutriCue outperforms existing state-of-the-art methods on multiple nutrient estimation benchmarks. It also demonstrates promising performance on health-related downstream tasks, including body weight forecasting and personalized dietary recommendation.</p>
+          <p data-zh="从图像估计餐食的营养含量有助于膳食监测和个性化营养管理。多模态大语言模型（MLLM）在这项任务中面临两项挑战。食物分量的估计误差会传递到营养估计中，不同估计路径也可能存在共同的系统性偏差。我们提出 NutriCue，一种无需训练的智能体，利用参数冻结的多模态大语言模型和由已标注餐食构成的固定记忆库来指导推理。NutriCue 首先结合两种图像上下文下的视觉预测与相似餐食的实测分量，估计整餐重量。随后，它根据估计重量，通过直接预测、按整餐营养密度换算和食材级数据库检索三条路径估计营养含量。智能体利用不同路径在同一批相似餐食上的成对有符号误差，分别优化每种营养素的融合权重，并优先复核预计最能降低整餐估计误差的食材匹配。我们对绝对误差进行精确分解，揭示了当真实值落在候选估计范围之外时，融合仍无法消除的那部分误差。据此，我们利用历史营养密度和有符号残差进一步校准估计结果。在四个基准上，NutriCue 的估计精度均优于直接提示。在 Nutrition5k 上，NutriCue 降低了全部 13 个受测模型变体的综合估计误差，涵盖权重开放和权重未公开的模型。使用 Qwen3.5-9B 时，对五项指标取平均后，归一化平均绝对误差在 Nutrition5k 上从 46.0% 降至 34.0%，在 OmniFood8K 上从 53.4% 降至 33.7%。我们还展示了如何利用这些估计结果预测体重，并评估餐食是否适合特定个体，为个性化膳食推荐提供支持。">Estimating the nutritional content of meals from images can support dietary monitoring and personalized nutrition. Multimodal large language models (MLLMs) face two challenges in this task, i.e., errors in portion size propagate to nutrient estimates, and different estimation routes can share systematic biases. We present NutriCue, a training-free agent that leverages a frozen MLLM and a fixed memory of annotated meals to guide inference. NutriCue first estimates meal mass by combining visual predictions from two image contexts with measured portions from similar meals. Given the estimated mass, it generates nutrient estimates through direct prediction, meal-level nutrient density scaling, and ingredient-level database retrieval. The agent exploits paired signed errors on similar meals to optimize fusion weights for each nutrient and prioritizes an ingredient match for review based on its expected reduction in meal-level error. An exact decomposition of absolute error identifies the error that persists when the true value lies outside the range of candidate estimates. This motivates a calibration step based on historical nutrient densities and signed residuals. Across four benchmarks, NutriCue improves estimation over direct prompting. On Nutrition5k, it reduces aggregate estimation error for all 13 evaluated MLLM variants, spanning both open- and closed-weight models. With Qwen3.5-9B, the normalized mean absolute error averaged across five targets decreases from 46.0% to 34.0% on Nutrition5k and from 53.4% to 33.7% on OmniFood8K. We further demonstrate the use of these estimates for body weight forecasting and for assessing meal suitability to support personalized meal recommendation.</p>
         </div>
       </div>
     </section>
@@ -104,7 +118,7 @@
         <article>
           <svg class="mechanism" viewBox="0 0 120 53" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="6" width="57" height="38" rx="5"/><ellipse cx="31" cy="26" rx="18" ry="10"/><path d="M25 20h-4v4m18-4h4v4m-22 5v4h4m18-4v4h-4" stroke="#b14c32"/><path d="M61 24h14m-5-4 5 4-5 4"/><rect x="81" y="11" width="30" height="28" rx="4"/><path d="m87 29 6-7 4 3 5-6 4 5" stroke="#b14c32"/></g></svg>
           <p class="module-name">DCME · HG-RL</p><h3><span data-zh="融合三种重量估计">Combine three mass estimates</span></h3>
-          <p><span data-zh="模型先根据整图估重，再结合局部图估重。DCME 用 24 份相似餐食上的历史误差修正两次估计。HG-RL 根据历史精度，将这两项估计与相似餐食的实测重量中位数加权融合。">DCME estimates mass from the full image and again with a food crop. It corrects both estimates using past errors on 24 similar meals. HG-RL combines them with the median measured mass of those meals, giving more weight to historically accurate estimates.</span></p>
+          <p><span data-zh="模型先根据整图估重，再结合局部图估重。DCME 利用最多 24 份相似餐食的历史误差修正两次估计。HG-RL 根据历史精度，将这两项估计与相似餐食的实测重量中位数加权融合。">DCME estimates mass from the full image and again with a food crop. It corrects both estimates using past errors on up to 24 similar meals. HG-RL combines them with the median measured mass of those meals, giving more weight to historically accurate estimates.</span></p>
         </article>
         <article>
           <svg class="mechanism" viewBox="0 0 120 53" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h54M5 26h54M5 40h54"/><circle cx="43" cy="12" r="4.7" fill="#e6eee5"/><circle cx="19" cy="26" r="4.7" fill="#e6eee5"/><circle cx="34" cy="40" r="4.7" fill="#e6eee5"/><path d="M67 12c11 0 12 14 24 14M67 26h24M67 40c11 0 12-14 24-14"/><circle cx="99" cy="26" r="8" stroke="#b14c32"/><circle cx="99" cy="26" r="2" fill="#b14c32" stroke="none"/></g></svg>
@@ -114,7 +128,7 @@
         <article>
           <svg class="mechanism" viewBox="0 0 120 53" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11V7h49m-43 8v-4h49"/><rect x="24" y="15" width="48" height="28" rx="3"/><path d="M31 23h20m-20 7h13m-13 7h18"/><circle cx="74" cy="24" r="12" fill="#eef1e5"/><path d="m82.5 33 11 11" stroke-width="3"/><path d="m69 24 3 3 6-7" stroke="#b14c32"/></g></svg>
           <p class="module-name">HNDC</p><h3><span data-zh="校正共同偏差">Correct shared bias</span></h3>
-          <p><span data-zh="当三条路径都高估或都低估时，加权平均仍会偏离真实值。HNDC 分别根据历史营养密度和每克有符号残差得到两项估计，取两者的均值作为校准结果，整餐估重保持不变。">If all three estimates are too high or too low, their weighted average misses the true value. HNDC averages a density-based reference and a prediction corrected using historical signed residuals per gram. The estimated meal mass stays fixed.</span></p>
+          <p><span data-zh="如果真实值在三项估计的范围之外，即使采用最优权重，误差也至少等于真实值到最近一项估计的距离。HNDC 分别根据历史营养密度和每克有符号残差得到两项估计，取两者的均值作为校准结果，整餐估重保持不变。">When the true value falls outside the three estimates’ range, even the best weighted average misses it by at least the distance to the nearest estimate. HNDC averages a density-based reference and a prediction corrected using historical signed residuals per gram. The estimated meal mass stays fixed.</span></p>
         </article>
       </div>
       <details id="figure-1" class="score-details">
@@ -376,10 +390,10 @@
       <div>
         <div class="section-heading"><h2 id="citation-title"><span data-zh="引用本工作">Cite this work</span></h2></div>
         <div class="citation-box">
-          <div class="citation-tools"><strong>BibTeX</strong><div><button type="button" id="copy-citation"><span data-zh="复制">Copy</span></button><a href="nutricue.bib?v=8a0b672a" download="nutricue.bib"><span data-zh="下载 .bib">Download .bib</span></a></div></div>
+          <div class="citation-tools"><strong>BibTeX</strong><div><button type="button" id="copy-citation"><span data-zh="复制">Copy</span></button><a href="nutricue.bib?v=01677ade" download="nutricue.bib"><span data-zh="下载 .bib">Download .bib</span></a></div></div>
           <pre><code id="bibtex-entry">@misc{yu2026nutricue,
-  author = {Yu, Dongjian and Min, Weiqing and Jiang, Shuqiang and Wang, Yan},
-  title  = {{NutriCue}: A Training-Free Memory-Guided Agent for Image-Based Nutrition Estimation},
+  author = {Yu, Dongjian and Min, Weiqing and Jiang, Shuqiang and Lian, Chunfeng and Wang, Yan},
+  title  = {{NutriCue}: A Training-Free, Memory-Guided Agent for Single-Image Nutrition Estimation},
   year   = {2026},
   url    = {https://yudongjian.github.io/NutriCue/}
 }</code></pre>
@@ -388,7 +402,14 @@
       </div>
       <div id="contact">
         <div class="section-heading"><h2 id="contact-title"><span data-zh="联系作者">Contact</span></h2></div>
-        <p><span data-zh="如对方法、实验结果或预测示例有疑问，欢迎来信联系 Dongjian Yu。">For questions about the method, results or prediction examples, email Dongjian Yu.</span></p>
+        <h3 data-zh="通讯作者">Corresponding authors</h3>
+        <dl class="contact-authors">
+          <dt>Chunfeng Lian</dt>
+          <dd><a class="author-contact-link" href="mailto:chunfeng.lian@xjtu.edu.cn">chunfeng.lian@xjtu.edu.cn</a></dd>
+          <dt>Yan Wang</dt>
+          <dd><a class="author-contact-link" href="mailto:wangyanscu@hotmail.com">wangyanscu@hotmail.com</a></dd>
+        </dl>
+        <h3 data-zh="项目咨询">Project inquiries</h3>
         <div class="contact-links">
           <a class="author-contact-link" href="mailto:yudongjian4@163.com">yudongjian4@163.com</a>
           <a class="author-contact-link" href="https://yudongjian.github.io/Dongjian-Yu/" target="_blank" rel="noopener"><span data-zh="余东建的个人主页">Dongjian Yu’s homepage</span></a>
